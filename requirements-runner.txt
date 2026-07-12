@@ -1,0 +1,5 @@
+# RebarOS standalone runner — minimal dependencies
+# No database driver, no web server, no ORM
+pdfplumber==0.11.0
+openpyxl==3.1.2
+Pillow==10.3.0
