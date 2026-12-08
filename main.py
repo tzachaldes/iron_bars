@@ -237,6 +237,14 @@ def run_grouping(items: list[dict], panels: list[PanelDef]) -> list[dict]:
     """
     if not items:
         return items
+    if not panels:
+        # No panel titles recognised (common on drawings from new offices):
+        # keep the labels, mark them unassigned instead of crashing.
+        for item in items:
+            item["panel_id"] = item["panel_axis"] = "?"
+            item["zone_id"] = item["cluster_id"] = "unassigned"
+            item["notes"] = "no_panels_detected"
+        return items
     det_dicts = [
         {
             "serial":      item["serial"],
@@ -669,6 +677,34 @@ def generate_overlay(items: list[dict], panels: list[PanelDef],
 # MAIN
 # ═══════════════════════════════════════════════════════════════════════════════
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# PIPELINE CORE — reusable, no file output (used by main() and tools/)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def run_extraction(pdf_path: str) -> dict:
+    """Run stages 1-3 (extraction, grouping, coverage) and return all
+    intermediate results. Writes nothing to disk and prints nothing."""
+    spans          = extract_text_spans(pdf_path)
+    classification = classify_drawing(spans)
+    panels         = detect_panels(pdf_path)
+    cross_refs     = detect_cross_refs(pdf_path)
+
+    fwd_items = extract_forward(spans)
+    rev_items = extract_reversed(spans)
+    serial = 1
+    for item in fwd_items + rev_items:
+        item["serial"] = serial; serial += 1
+
+    merged    = run_grouping(fwd_items + rev_items, panels)
+    all_items = run_coverage_enforcement(merged, panels)
+    return {
+        "spans": spans, "classification": classification,
+        "panels": panels, "cross_refs": cross_refs,
+        "fwd_items": fwd_items, "rev_items": rev_items,
+        "merged": merged, "all_items": all_items,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="RebarOS full pipeline runner")
     parser.add_argument("--pdf", required=True, help="Path to input PDF")
@@ -690,45 +726,28 @@ def main() -> int:
     print(f"{'='*60}\n")
 
     try:
-        # ── 1. Load PDF & classify ─────────────────────────────────────────────
+        res            = run_extraction(pdf_path)
+        spans, classification = res["spans"], res["classification"]
+        panels, cross_refs    = res["panels"], res["cross_refs"]
+        fwd_items, rev_items  = res["fwd_items"], res["rev_items"]
+        merged                = res["merged"]
         print("Stage 1/5  PDF → extraction")
-        spans          = extract_text_spans(pdf_path)
-        classification = classify_drawing(spans)
-        panels         = detect_panels(pdf_path)
-        cross_refs     = detect_cross_refs(pdf_path)
         print(f"           {len(spans)} text spans, sheet_type={classification.drawing_type}")
         print(f"           {len(panels)} panels: {[(p.panel_id, p.panel_axis) for p in panels]}")
         print(f"           {len(cross_refs)} cross-references detected")
-
-        # ── 2. Extraction passes ───────────────────────────────────────────────
-        fwd_items = extract_forward(spans)
-        rev_items = extract_reversed(spans)
         print(f"           forward pass : {len(fwd_items)} items")
         print(f"           reversed pass: {len(rev_items)} items")
 
-        # Assign serials
-        serial = 1
-        for item in fwd_items:
-            item["serial"] = serial; serial += 1
-        for item in rev_items:
-            item["serial"] = serial; serial += 1
-
-        # ── 3. Merge + grouping (zone assignment) ─────────────────────────────
         print("\nStage 2/5  grouping → zone assignment")
-        merged = fwd_items + rev_items
-        merged = run_grouping(merged, panels)
-
-        by_axis = defaultdict(int)
         by_panel = defaultdict(int)
         for item in merged:
-            by_axis[item["panel_axis"]] += 1
             by_panel[item["panel_id"]]  += 1
         for p in panels:
             print(f"           {p.panel_id} axis={p.panel_axis}: {by_panel[p.panel_id]} items")
 
         # ── 4. Coverage enforcement ────────────────────────────────────────────
         print("\nStage 3/5  coverage enforcement")
-        all_items = run_coverage_enforcement(merged, panels)
+        all_items = res["all_items"]
         ph_count  = sum(1 for i in all_items if i["item_kind"] == "placeholder")
         print(f"           placeholders inserted: {ph_count}")
         if ph_count:
