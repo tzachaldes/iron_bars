@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RebarOS</title>
+<meta name="claude:search" content="Home page of a rebar takeoff tool. The person picks the drawing type (slab bottom or top bars, beams, or columns and walls), fills order details such as floor height for vertical elements, uploads the PDF drawing and sends it to Claude to produce a rebar order. Clean light layout with large type selection cards and a list of past orders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--panel:light-dark(#f5f5f7,#2c2c2e);--blue:light-dark(#0071e3,#2997ff);--ok:light-dark(#248a3d,#30d158);--red:light-dark(#d70015,#ff453a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .w{display:flex;align-items:center;min-height:52px;gap:10px}nav b{font-size:19px;font-weight:800;margin-inline-end:auto}nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}nav a:hover{background:var(--panel)}
+header{text-align:center;padding:56px 0 28px}
+h1{font-size:clamp(38px,7vw,64px);font-weight:800;line-height:1.03;margin:0 0 12px;letter-spacing:-.03em}
+header p{color:var(--mute);font-size:20px;margin:0 auto;max-width:34ch}
+h2{font-size:28px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.hint{color:var(--mute);font-size:15px;margin:0 0 16px}
+.card{background:var(--card);border-radius:22px;padding:26px clamp(16px,3vw,32px);margin:0 0 18px}
+.step{display:flex;gap:14px;align-items:baseline}.step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.types{grid-template-columns:1fr}}
+.type{all:unset;cursor:pointer;background:var(--panel);border-radius:20px;padding:18px;display:grid;gap:8px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
+.type:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.type[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+.type svg{width:100%;height:auto;aspect-ratio:16/9;background:var(--card);border-radius:14px}
+.type svg *{stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.type svg .a{stroke:var(--blue)}.type svg .f{fill:color-mix(in srgb,var(--ink) 8%,transparent);stroke:none}
+.type b{font-size:20px;font-weight:800}.type span{color:var(--mute);font-size:15px}
+.seg{display:inline-flex;background:var(--panel);border-radius:12px;padding:3px;gap:2px;margin:6px 0 0}
+.seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink);min-height:40px;padding:0 16px;border-radius:9px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:80px}
+.full{grid-column:1/-1}
+.vert{display:none}.vert.on{display:contents}
+.rules{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:6px;font-size:15px}.rules ul{margin:6px 0 0;padding-inline-start:20px}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:20px;padding:30px 16px;cursor:pointer;background:var(--panel)}
+.drop.over{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--panel))}
+.drop b{font-size:19px}.drop input{display:none}
+.file{margin-top:10px;font-weight:600}
+.btn{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:999px;background:var(--blue);color:#fff;min-height:54px;padding:0 34px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}.btn.s{background:var(--panel);color:var(--ink);font-size:16px;min-height:46px;padding:0 20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.msg{font-size:15px;color:var(--mute)}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
+pre{background:var(--panel);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font:14px/1.5 Assistant,Arial,sans-serif;margin:10px 0 0}
+.orders a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.orders a b{font-size:18px}.orders a span{color:var(--mute);font-size:14px}.orders a em{font-style:normal;color:var(--blue);font-weight:700}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:10px 0 40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><div class="w"><b>RebarOS</b><a href="#new">תוכנית חדשה</a><a href="#orders">הזמנות</a></div></nav>
+<header class="w"><h1>מה מזמינים היום?</h1><p>בוחרים את סוג התוכנית, ממלאים כמה פרטים ומעלים את ה-PDF. אני מוציא ממנה הזמנת ברזל לבדיקה שלך.</p></header>
+<main class="w">
+<section class="card" id="new">
+ <div class="step"><i>1</i><div><h2>סוג התוכנית</h2><p class="hint">כל סוג נקרא אחרת, ולכן חשוב לבחור לפני ההעלאה.</p></div></div>
+ <div class="types" role="group" aria-label="סוג התוכנית">
+  <button type="button" class="type" data-t="slab" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><rect class="f" x="14" y="30" width="132" height="30" rx="2"/><path d="M14 30h132M14 60h132"/><path class="a" d="M22 54h116M22 36h116"/><path d="M30 70v-6M50 70v-6M70 70v-6M90 70v-6M110 70v-6M130 70v-6"/></svg><b>רצפה</b><span>ברזל תחתון ועליון, רפסודה או תקרה</span></button>
+  <button type="button" class="type" data-t="beam" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><rect class="f" x="20" y="24" width="120" height="42" rx="2"/><path d="M20 24h120v42H20z"/><path class="a" d="M28 30h104M28 60h104"/><path d="M40 27v36M56 27v36M72 27v36M88 27v36M104 27v36M120 27v36"/></svg><b>קורות</b><span>מוטות אורך, חישוקים, ברזלי אמצע וקלמרות לפי החתכים</span></button>
+  <button type="button" class="type" data-t="vert" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><rect class="f" x="62" y="8" width="36" height="74" rx="2"/><path d="M62 8h36v74H62z"/><path class="a" d="M70 10v70M90 10v70"/><path d="M66 14h28M66 18h28M66 22h28M66 34h28M66 46h28M66 58h28M66 70h28M66 74h28M66 78h28"/><path d="M30 82h100"/></svg><b>עמודים וקירות</b><span>ברזל ורטיקלי, חישוקים וקלמרות לפי גובה הקומה, כולל ממ"ד</span></button>
+ </div>
+ <div id="slabseg" hidden><div class="seg" role="group" aria-label="איזה ברזל"><button type="button" data-l="both" aria-pressed="true">תחתון ועליון</button><button type="button" data-l="bottom" aria-pressed="false">תחתון</button><button type="button" data-l="top" aria-pressed="false">עליון</button></div></div>
+</section>
+<section class="card">
+ <div class="step"><i>2</i><div><h2>פרטים</h2><p class="hint">הפרטים עוברים להזמנה ולדוח. אפשר לשנות אותם גם אחר כך.</p></div></div>
+ <div class="grid">
+  <label>שם האתר<input id="site"></label>
+  <label>בניין<input id="bld" placeholder="למשל A"></label>
+  <label>מפלס או קומה<input id="lvl" placeholder="למשל קומה 1"></label>
+  <label>מספר תוכנית<input id="dwg" placeholder="למשל ST-101"></label>
+  <label>תאריך אספקה נדרש<input id="del" type="date"></label>
+  <label>פחת (%)<input id="waste" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="3"></label>
+  <div class="vert" id="vf">
+   <label>גובה קומה, רצפה עד רצפה (ס"מ)<input id="fh" type="number" inputmode="numeric" min="200" max="800" value="300"></label>
+   <label>עובי תקרה (ס"מ)<input id="slabt" type="number" inputmode="numeric" min="10" max="60" value="25"></label>
+   <label>חפיפה לקומה הבאה<select id="lap"><option value="plan">לפי התוכנית</option><option value="40">40 קוטרים</option><option value="50">50 קוטרים</option></select></label>
+   <label class="full"><span style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="mamad" type="checkbox" style="width:22px;min-height:22px">יש ממ"ד בתוכנית</span></label>
+   <div class="rules full"><b>כך אחשב חישוקים וקלמרות בעמודים ובקירות</b><ul><li>ציפוף ל-@10 ליד הרצפה וליד התקרה, באורך שהתוכנית או הפרט הטיפוסי קובעים, ובאמצע הפסיעה שבתוכנית.</li><li>מספר החישוקים לפי גובה הקומה פחות עובי התקרה.</li><li>ממ"ד לפי הפרטים בתוכנית ודרישות פיקוד העורף. כל מה שאקח מתקן ולא מהתוכנית יסומן לבדיקה.</li></ul></div>
+  </div>
+  <label class="full">הערות<textarea id="notes" placeholder="מה חשוב לדעת על התוכנית הזו"></textarea></label>
+ </div>
+</section>
+<section class="card">
+ <div class="step"><i>3</i><div><h2>התוכנית</h2><p class="hint">קובץ PDF אחד, עד 32 מגה.</p></div></div>
+ <label class="drop" id="drop" for="pdf"><input id="pdf" type="file" accept="application/pdf,.pdf"><div><b>גרור לכאן את ה-PDF או לחץ לבחירה</b><div class="file" id="fname"></div></div></label>
+ <div class="send" style="margin-top:18px"><button type="button" class="btn" id="go" hidden disabled>שלח ל-Claude</button><span class="msg" id="msg">בחר סוג תוכנית וקובץ.</span></div>
+ <p class="hint" id="cph" style="margin:14px 0 0" hidden>אפשר גם להעתיק את הטקסט הזה ולשלוח לי אותו עם הקובץ בצ'אט:</p><pre id="copytxt" hidden></pre>
+</section>
+<section class="card" id="orders"><h2>הזמנות</h2><p class="hint">הזמנות שכבר הוצאו מתוכניות.</p>
+ <div class="orders"><div id="sent"></div></div>
+</section>
+</main>
+<footer>כל הזמנה כאן היא טיוטה לבדיקה. רק אתה שולח אותה לספק.</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsg=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TN={slab:'רצפה',beam:'קורות',vert:'עמודים וקירות'},LN={both:'תחתון ועליון',bottom:'תחתון',top:'עליון'};
+let type='',layer='both',file=null,asset=null,assets=null,room=null;
+const F=['site','bld','lvl','dwg','del','waste','fh','slabt','lap','notes'];
+const SV=lsg('rebaros-home')||{};F.forEach(i=>{if(SV[i]!=null)$(i).value=SV[i]});if(SV.mamad)$('mamad').checked=true;
+document.addEventListener('input',()=>{F.forEach(i=>SV[i]=$(i).value);SV.mamad=$('mamad').checked;lss('rebaros-home',SV)});
+document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));$('slabseg').hidden=type!=='slab';$('vf').classList.toggle('on',type==='vert');state()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{layer=b.dataset.l;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function setFile(f){if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){$('fname').textContent='זה לא קובץ PDF. בחר קובץ PDF.';file=null;state();return}
+ if(f.size>32*1024*1024){$('fname').textContent='הקובץ גדול מ-32 מגה.';file=null;state();return}
+ file=f;asset=null;$('fname').textContent=`${f.name} · ${(f.size/1048576).toFixed(1)} מגה`;state();
+ if(assets){$('msg').textContent='מעלה את הקובץ...';assets.upload(f).then(a=>{if(file===f){asset=a;lss('rebaros-last-asset',{id:a.id,name:f.name})}state()}).catch(e=>{$('msg').className='msg err';$('msg').textContent=(e&&e.message)||'ההעלאה נכשלה. שלח לי את הקובץ בצ\'אט.'})}}
+$('pdf').onchange=e=>setFile(e.target.files[0]);
+const dr=$('drop');['dragenter','dragover'].forEach(x=>dr.addEventListener(x,e=>{e.preventDefault();dr.classList.add('over')}));['dragleave','drop'].forEach(x=>dr.addEventListener(x,e=>{e.preventDefault();dr.classList.remove('over')}));dr.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+function brief(){const v=i=>$(i).value.trim();const lines=[`סוג תוכנית: ${TN[type]}${type==='slab'?' ('+LN[layer]+')':''}`];
+ [['site','אתר'],['bld','בניין'],['lvl','מפלס'],['dwg','מספר תוכנית'],['del','אספקה'],['waste','פחת %']].forEach(([i,l])=>{if(v(i))lines.push(`${l}: ${v(i)}`)});
+ if(type==='vert'){lines.push(`גובה קומה: ${v('fh')} ס"מ`,`עובי תקרה: ${v('slabt')} ס"מ`,`חפיפה: ${$('lap').selectedOptions[0].text}`,`ממ"ד: ${$('mamad').checked?'כן':'לא'}`)}
+ if(v('notes'))lines.push(`הערות: ${v('notes')}`);if(file)lines.push(`קובץ: ${file.name}`);return lines.join('\n')}
+function state(){const ok=type&&file,up=assets&&file&&!asset;$('go').hidden=!room;$('go').disabled=!ok||up;
+ if(!ok){$('msg').className='msg';$('msg').textContent=!type?'בחר סוג תוכנית.':'בחר קובץ PDF.'}else if(!up&&$('msg').className!=='msg err'){$('msg').className='msg';$('msg').textContent=asset?'הקובץ הועלה. מוכן לשליחה.':'מוכן לשליחה.'}
+ $('copytxt').hidden=$('cph').hidden=!ok;$('copytxt').textContent=ok?brief():''}
+window.claude?.use?.('assets').then(a=>{assets=a;if(file&&!asset)setFile(file)}).catch(()=>{});
+window.claude?.use?.('room').then(async r=>{const can=await r?.canSendToClaudeSession?.().catch(()=>'off');if(can==='available'){room=r}state()}).catch(()=>{});
+const deliver='userActivation' in MessageEvent.prototype?'send':'stage';
+$('go').onclick=()=>{const m=$('msg');m.className='msg';m.textContent='';
+ room.sendToClaudeSession({kind:'rebaros-new-plan',type,layer:type==='slab'?layer:null,details:Object.fromEntries(F.map(i=>[i,$(i).value])),mamad:$('mamad').checked,file:file.name,asset_id:asset?asset.id:null,text:brief()},{deliver}).then(()=>{m.className='msg ok';m.textContent='בדוק בערוץ.';
+  const L=lsg('rebaros-sent')||[];L.unshift({t:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16).replace('T',' '),type,dwg:$('dwg').value,file:file.name});lss('rebaros-sent',L.slice(0,10));sent()}).catch(()=>{m.className='msg err';m.textContent='ייתכן שזה לא הגיע ל-Claude.'})};
+function sent(){const L=lsg('rebaros-sent')||[];$('sent').innerHTML=L.map(s=>`<a role="presentation"><b>${esc(s.dwg||s.file)}</b><span>${esc(TN[s.type]||'')}</span><span>נשלח ${esc(s.t)}</span></a>`).join('')}
+sent();state();
+}
+</script></body></html>
