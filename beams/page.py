@@ -150,7 +150,11 @@ h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.05;margin:6px 0 
 section.w,#hdr{background:var(--card);border-radius:22px;padding:26px clamp(16px,3vw,30px);margin:18px auto;max-width:1240px;width:calc(100% - 32px)}
 section.w>h2,#hdr>h2{font-size:28px;font-weight:800;margin:0 0 4px}
 .hint{font-size:15px}
-.bars{background:none;padding:0;gap:4px}.bar{border-radius:10px;padding:6px 8px}.bar i{height:10px;border-radius:999px;background:var(--blue)}.bar.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}.bar.on i{background:var(--blue)}
+.bars{background:none;padding:0;gap:2px 28px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.bar{border-radius:8px;padding:2px 8px;min-height:28px;grid-template-columns:7.5em minmax(0,1fr) 4.4em;gap:8px;font-size:13px}
+.bar u{display:block;height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;text-decoration:none}
+.bar i{height:8px;border-radius:999px;background:var(--blue);min-width:4px}.bar:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.bar.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}.bar.on i{background:var(--blue)}.bar em{font-variant-numeric:tabular-nums}
 select,input,textarea,button.b,.hg input,.hg textarea,.sg input,.sg select,.box select,.box input,.dsel,.nin{border-radius:12px!important;border:1px solid var(--line)!important;background:var(--card)!important}
 button.b,.pbar button,.sg button,.box .row button{border-radius:999px!important;font-weight:600;padding-inline:18px!important;border:0!important;background:var(--panel)!important;color:var(--ink)!important}
 button.b:hover,.pbar button:hover{filter:brightness(.96)}
@@ -178,6 +182,33 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
 #h_del{color:var(--red)}
 .pdfz{text-align:center;padding:10px 0 4px}#pdfb{font-size:19px;min-height:56px;padding:0 40px!important}
 #pdfmsg{display:block;margin-top:8px}
+.splb{display:none}
+@media(min-width:1280px){
+ .splb{display:inline-flex}
+ body:not(.nosplit) .split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"ord plan";gap:20px;max-width:1900px;margin:0 auto;padding:0 18px;align-items:start}
+ body:not(.nosplit) .split>section.w{max-width:none;padding:0;margin:0}
+ body:not(.nosplit) #ordS{grid-area:ord}
+ body:not(.nosplit) #planS{grid-area:plan;position:sticky;top:60px;max-height:calc(100vh - 72px);display:flex;flex-direction:column;overflow:hidden}
+ body:not(.nosplit) #planS>.hint{display:none}
+ body:not(.nosplit) #planS .pw{flex:1;height:auto;min-height:300px}
+ body:not(.nosplit) #planS .info{max-height:32vh;overflow:auto;flex:none}
+ body:not(.nosplit) .splb{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+}
+body.rep .split{display:block!important}body.rep #planS{display:none}
+.gd{position:fixed;bottom:16px;inset-inline-end:16px;z-index:60;width:min(560px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px 16px;display:grid;gap:10px}.gd[hidden]{display:none}
+.gd .gh{display:flex;align-items:center;gap:10px}.gd .gh b{font-size:15px}.gd .gh span{color:var(--mute);font-size:13px;margin-inline-end:auto}
+.gd .gp{height:5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.gd .gp i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.gd .gb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.gd .gb .s{width:200px;height:68px}.gd .gb img{width:200px;height:60px}
+.gd .gf{font-size:22px;font-weight:800}.gd .gm{font-size:14px}.gd .gw{grid-column:1/-1;font-size:14px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#e3120b 9%,transparent)}
+.gd .ga{display:flex;gap:8px;flex-wrap:wrap}.gd .ga button{min-height:40px}.gd .ga .pri{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.gd kbd{font:600 11px system-ui;border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-inline-start:4px;opacity:.75}
+@media(max-width:700px){.gd .gb{grid-template-columns:1fr}.gd kbd{display:none}}
+body.rep .gd{display:none}
+.pvw{position:fixed;inset:0;z-index:80;background:rgba(20,20,22,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column}.pvw[hidden]{display:none}
+.pvbar{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);color:var(--ink)}.pvbar b{margin-inline-end:auto;font-size:16px}
+.pvs{overflow:auto;flex:1;padding:20px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pvf{position:relative;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.35);background:#fff;overflow:hidden}
+.pdfp.pvin{position:absolute;left:auto;right:0;top:0;transform-origin:top right}
 .pdfp{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1d1d1f;font:13px/1.45 Assistant,Arial,sans-serif;direction:rtl}
 .pdfp .pg{width:794px;height:1123px;padding:40px 44px 34px;box-sizing:border-box;position:relative;background:#fff}
 .pdfp h1{font-size:30px;margin:0 0 4px;text-align:start;color:#1d1d1f}.pdfp .mu{color:#6e6e73}
@@ -204,31 +235,31 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
 <label>מנהל עבודה<input id="h_mgr"></label><label>איש קשר בשטח<input id="h_con"></label><label>פחת (%)<input id="h_waste" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="3"></label>
 <label class="w3">הערות הגעה<textarea id="h_notes" rows="2"></textarea></label></div>
 <div class="row2"><button type="button" class="b" id="repv">תצוגת דוח</button></div></section>
-<section class="w plan" id="planS"><h2>על התוכנית</h2><p class="hint">כל מסגרת היא כיתוב של מוט בתוכנית, עם מספר הפיגורה שלו. לחיצה על מסגרת מציגה את המוט, ולחיצה על מספר פיגורה בטבלה מראה איפה הוא בתוכנית. כחול 90% ומעלה, כתום 75-89%, אדום מתחת ל-75%.</p>
-<div class="pbar"><button type="button" id="zo" aria-label="הקטן">−</button><button type="button" id="zi" aria-label="הגדל">+</button><button type="button" id="zf">כל התוכנית</button><button type="button" id="onlyc">רק לבדיקה</button><span id="pel" class="hint" style="margin:0"></span></div>
+<section class="w"><h2>טון לכל אלמנט</h2><p class="hint">לחיצה על אלמנט מסננת את ההזמנה אליו. לחיצה נוספת מחזירה הכל.</p><div class="bars" id="bars"></div></section>
+<div class="split" id="split"><section class="w plan" id="planS"><h2>על התוכנית</h2><p class="hint">כל מסגרת היא כיתוב של מוט בתוכנית, עם מספר הפיגורה שלו. לחיצה על מסגרת מציגה את המוט, ולחיצה על מספר פיגורה בטבלה מראה איפה הוא בתוכנית. כחול 90% ומעלה, כתום 75-89%, אדום מתחת ל-75%.</p>
+<div class="pbar"><button type="button" id="spl" class="splb">פיצול מסך</button><button type="button" id="zo" aria-label="הקטן">−</button><button type="button" id="zi" aria-label="הגדל">+</button><button type="button" id="zf">כל התוכנית</button><button type="button" id="onlyc">רק לבדיקה</button><span id="pel" class="hint" style="margin:0"></span></div>
 <div class="pw" id="pw"><div class="pi" id="pi"><img src="plan.jpg" width="2574" height="3198" alt="תוכנית"><svg id="ps" viewBox="0 0 1980 2460" preserveAspectRatio="none"></svg></div></div>
 <div class="info" id="info" hidden></div></section>
 <div class="mod" id="mod" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p class="hint" id="msub" style="margin:0"></p><div class="pv" id="pv"></div><div id="mf"></div><div class="tot" id="mtot"></div><p class="hint" style="margin:0">הסכום מחושב לבד מהמקטעים. השינויים נשמרים בדפדפן הזה בלבד. כדי שאעדכן גם את האקסל, לחץ "העתק שינויים" ושלח לי.</p><div class="row"><button type="button" class="b" id="msave">שמור</button><button type="button" id="mreset">חזרה לפי התוכנית</button><button type="button" id="mdel" hidden>מחק פיגורה</button><button type="button" id="mcancel">ביטול</button></div></div></div>
-<section class="w"><h2>טון לכל אלמנט</h2><p class="hint">לחיצה על אלמנט מסננת את ההזמנה אליו. לחיצה נוספת מחזירה הכל.</p><div class="bars" id="bars"></div></section>
-<section class="w" id="ordS"><h2>ההזמנה</h2><p class="hint">ירוק 90% ומעלה, צהוב 75-89%, אדום מתחת ל-75%. בשורות מתחת ל-85% כתוב מה לבדוק.</p>
+<section class="w" id="ordS"><h2>ההזמנה</h2><div class="row2"><button type="button" class="b" id="gst">התחל בדיקה מודרכת</button><span class="hint" id="gsh" style="margin:0"></span></div><p class="hint">ירוק 90% ומעלה, צהוב 75-89%, אדום מתחת ל-75%. בשורות מתחת ל-85% כתוב מה לבדוק.</p>
 <div class="ctl">
 <label>אלמנט<select id="fel"></select></label>
 <label>קוטר<select id="fd"></select></label>
-<label>סוג<select id="fk"><option value="">הכל</option><option>אורך</option><option>חישוק</option><option>צד</option><option>קלמרה</option><option>סיכה</option><option>נוסף</option></select></label>
+<label>סוג<select id="fk"><option value="">הכל</option><option>אורך</option><option>חישוק</option><option>ברזל אמצע ב.א</option><option>קלמרה</option><option>סיכה</option><option>נוסף</option></select></label>
 <label>ודאות<select id="fc"><option value="">כל השורות</option><option value="85">רק לבדיקה (מתחת ל-85%)</option><option value="75">רק אדום (מתחת ל-75%)</option><option value="nc">רק מה שלא נבדק</option><option value="ck">רק מה שנבדק</option></select></label>
 <label>חיפוש<input id="q" type="search" placeholder="פיגורה, מיקום, הערה"></label>
 <button class="b" id="copy" type="button">העתק כטבלה</button><button class="b" id="copyed" type="button">העתק שינויים</button><button class="b" id="addfig" type="button">+ פיגורה חדשה</button></div><div id="msg"></div>
-<div class="scroll"><table><thead><tr><th>נבדק</th><th>פיגורה</th><th>בתוכנית</th><th>צורה</th><th>קוטר</th><th>כמות</th><th>אורך L (ס"מ)</th><th>ק"ג ליח'</th><th>סה"כ ק"ג</th><th>מיקום והערות</th><th>ודאות</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div></section>
+<div class="scroll"><table><thead><tr><th>נבדק</th><th>פיגורה</th><th>בתוכנית</th><th>צורה</th><th>קוטר</th><th>כמות</th><th>אורך L (ס"מ)</th><th>ק"ג ליח'</th><th>סה"כ ק"ג</th><th>מיקום והערות</th><th>ודאות</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div></section></div>
 <section class="w" id="rep"><h2>דוח הזמנה מלא</h2><p class="hint" id="rhead"></p><div class="rg">
 <div><h3>הזמנה</h3><table class="rt"><thead><tr><th></th><th>יחידות</th><th>משקל (טון)</th></tr></thead><tbody id="rord"></tbody></table></div>
 <div><h3>קטרים</h3><table class="rt"><thead><tr><th></th><th>אורך (מטר)</th><th>משקל (ק"ג)</th></tr></thead><tbody id="rdia"></tbody></table></div>
 <div><h3>עיבוד ופחת</h3><table class="rt"><tbody id="rproc"></tbody></table></div></div>
-<div class="row2"><button type="button" class="b" id="repc">העתק דוח</button><span id="rmsg" class="hint" style="margin:0"></span></div><div class="pdfz"><button type="button" class="b" id="pdfb">הפק דוח</button><span class="hint" id="pdfmsg">קובץ PDF מלא של ההזמנה, מוכן לשליחה במייל.</span></div></section><div class="pdfp" id="pdfp" aria-hidden="true"></div>
+<div class="row2"><button type="button" class="b" id="repc">העתק דוח</button><span id="rmsg" class="hint" style="margin:0"></span></div><div class="pdfz"><button type="button" class="b" id="pdfb">הפק דוח</button><span class="hint" id="pdfmsg">תצוגה מקדימה של הדוח המלא, ומשם הורדה כקובץ PDF לשליחה במייל.</span></div></section><div class="pdfp" id="pdfp" aria-hidden="true"></div><div class="gd" id="gd" hidden role="region" aria-label="בדיקה מודרכת" aria-live="polite"></div><div class="pvw" id="pvw" hidden role="dialog" aria-modal="true" aria-label="תצוגה מקדימה של הדוח"><div class="pvbar"><b id="pvt">תצוגה מקדימה</b><button type="button" class="b" id="pvd">הורד PDF</button><button type="button" class="b" id="pvx">סגור</button></div><div class="pvs" id="pvs"></div></div>
 <section class="w"><h2>לפי קוטר</h2><div class="dia" id="dia"></div></section>
 <div class="w note"><ul>
 <li>ק"ג למטר לפי 0.00617·d². אין תוספת פחת וחפיפות מעבר למה שבתוכנית.</li>
 <li>מספר חישוקים בכל אזור = אורך האזור חלקי הפסיעה, מעוגל למעלה, ועוד 1.</li>
-<li>ברזלי אמצע (צד): הכמות מהחתך, באורך החלק הישר של המוט העליון או התחתון, בלי האוזניים. ב-@15 הכמות לכל פאה היא גובה הדופן חלקי 15.</li>
+<li>ברזל אמצע ב.א: הכמות מהחתך, באורך החלק הישר של המוט העליון או התחתון, בלי האוזניים. ב-@15 הכמות לכל פאה היא גובה הדופן חלקי 15.</li>
 <li>לא כולל ברזל רצפה וקירות (תוכניות נפרדות) ופרטים טיפוסיים בצד שמאל של הגיליון.</li>
 <li>© 2026 צח אלדס. RebarOS, כל הזכויות שמורות.</li><li>אותה הזמנה כקובץ Excel שמורה בתיקיית RebarOS בפרויקט.</li></ul></div>
 <script>
@@ -248,7 +279,7 @@ function top(){const tot=R.reduce((a,r)=>a+r.kg,0),chk=R.filter(r=>r.cert<85).le
 byEl={};R.forEach(r=>byEl[r.el]=(byEl[r.el]||0)+r.kg);mx=Math.max(...Object.values(byEl));
 document.getElementById('kpi').innerHTML=`<div><b>${(tot/1000).toFixed(1)}</b><span>טון סה"כ</span></div><div><b>${R.length}</b><span>שורות (פיגורות)</span></div><div class="r"><b>${chk}</b><span>שורות לבדיקה</span></div><div class="g2"><b>${Object.keys(CK).filter(f=>BY[f]).length}/${R.length}</b><span>נבדקו</span></div><div><b>${ne?ne:D.elems.length}</b><span>${ne?'פיגורות שערכת':'אלמנטים'}</span></div>`}
 let sel='';
-function drawBars(){document.getElementById('bars').innerHTML=D.elems.map(e=>`<button type="button" class="bar${sel===e.code?' on':''}" data-e="${esc(e.code)}" title="${esc(e.name)}"><span>${esc(e.code)}</span><i style="width:${(byEl[e.code]/mx*100).toFixed(1)}%"></i><em>${t2(byEl[e.code])} ט'</em></button>`).join('')}
+function drawBars(){document.getElementById('bars').innerHTML=D.elems.map(e=>`<button type="button" class="bar${sel===e.code?' on':''}" data-e="${esc(e.code)}" title="${esc(e.name)}"><span>${esc(e.code)}</span><u><i style="width:${(byEl[e.code]/mx*100).toFixed(1)}%"></i></u><em>${t2(byEl[e.code])} ט'</em></button>`).join('')}
 const fel=document.getElementById('fel'),fd=document.getElementById('fd'),fk=document.getElementById('fk'),fc=document.getElementById('fc'),q=document.getElementById('q');
 fel.innerHTML='<option value="">כל האלמנטים</option>'+D.elems.map(e=>`<option value="${esc(e.code)}">${esc(e.code)} · ${esc(e.name)}</option>`).join('');
 fd.innerHTML='<option value="">הכל</option>'+[...new Set(R.map(r=>r.d))].sort((a,b)=>a-b).map(d=>`<option value="${d}">Ø${d}</option>`).join('');
@@ -304,7 +335,10 @@ function showInfo(f){const r=BY[f];curF=f;
  drawPlan()}
 function pick(f,scrollPlan){const r=BY[f];if(!r)return;showInfo(f);
  if(scrollPlan){let b=r.cid&&D.CB[r.cid]?D.CB[r.cid]:elBox(r.el);if(!r.cid&&b){sel=r.el;drawPlan()}
-  document.querySelector('.plan').scrollIntoView({behavior:'auto',block:'start'});if(b){focusPt((b[0]+b[2])/2,(b[1]+b[3])/2)}}}
+  if(!isSplit())document.querySelector('.plan').scrollIntoView({behavior:'auto',block:'start'});if(b){focusPt((b[0]+b[2])/2,(b[1]+b[3])/2)}}}
+const isSplit=()=>matchMedia('(min-width:1280px)').matches&&!document.body.classList.contains('nosplit');
+if(lsg(SK+'-nosplit'))document.body.classList.add('nosplit');
+document.getElementById('spl').onclick=()=>{const on=document.body.classList.toggle('nosplit');lss(SK+'-nosplit',on?1:0)};
 ps.addEventListener('click',ev=>{const g=ev.target.closest('.mk');if(g)pick(+g.dataset.f,false)});
 info.addEventListener('click',ev=>{const a=ev.target.closest('[data-row]'),b=ev.target.closest('[data-sel]');
  if(a){const f=+a.dataset.row;if(list().every(r=>r.fig!==f)){fel.value='';fd.value='';fk.value='';fc.value='';q.value='';sel=''}draw();const tr=document.getElementById('r'+f);if(tr){tr.classList.add('flash');tr.scrollIntoView({block:'center'});setTimeout(()=>tr.classList.remove('flash'),2500)}}
@@ -403,7 +437,7 @@ document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.c
  draw();flash(f)});
 document.getElementById('tb').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest('input.nin'))ev.target.blur()});
 document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.closest('input.cb');if(!t)return;const f=+t.dataset.f;
- if(t.checked)CK[f]=1;else delete CK[f];lss(SK+'-chk',CK);t.closest('tr').classList.toggle('ok',t.checked);top()});
+ if(t.checked)CK[f]=1;else delete CK[f];lss(SK+'-chk',CK);t.closest('tr').classList.toggle('ok',t.checked);top();if(typeof gHint==='function')gHint()});
 document.getElementById('tb').addEventListener('click',ev=>{const b=ev.target.closest('button.see');if(b)pick(+b.dataset.f,true)});
 
 // ---- company logo
@@ -453,7 +487,40 @@ async function makePdf(){const m=document.getElementById('pdfmsg'),btns=[documen
   m.textContent=res&&res.status==='delivered'?'הקובץ נמסר.':'הקובץ נשמר. אפשר לצרף אותו למייל.'}
  catch(e){const c=e&&e.code;m.textContent=c==='declined'?'השמירה בוטלה.':c==='rate_limited'?'יש כבר חלון שמירה פתוח. נסה שוב בעוד רגע.':c==='host_unavailable'?'האפליקציה הזו לא שומרת קבצים. פתח את הדף בדפדפן במחשב.':'לא הצלחתי להפיק את הקובץ. נסה שוב, או השתמש ב"העתק דוח".'}
  finally{btns.forEach(b=>b.disabled=false);document.getElementById('pdfp').innerHTML=''}}
-document.getElementById('pdfb').onclick=makePdf;document.getElementById('pdfb2').onclick=()=>{document.getElementById('rep').scrollIntoView({behavior:'auto'});makePdf()};
+function openPv(){const P=pdfPages(),w=document.getElementById('pvw'),sc=document.getElementById('pvs');const k=Math.min(1,(innerWidth-32)/794);
+ sc.innerHTML=P.map(p=>`<div class="pvf" style="width:${Math.round(794*k)}px;height:${Math.round(1123*k)}px"><div class="pdfp pvin" style="transform:scale(${k})">${p}</div></div>`).join('');
+ document.getElementById('pvt').textContent=`תצוגה מקדימה · ${P.length} עמודים`;w.hidden=false;document.body.style.overflow='hidden';sc.scrollTop=0;document.getElementById('pvd').focus()}
+function closePv(){document.getElementById('pvw').hidden=true;document.getElementById('pvs').innerHTML='';document.body.style.overflow=''}
+
+/* guided check */
+const GD={q:[],i:0,done:0,fixed:new Set(),ed0:{}};const gd=document.getElementById('gd');
+function gQueue(){return R.filter(r=>r.cert<85&&!CK[r.fig]).sort((a,b)=>a.cert-b.cert||a.fig-b.fig).map(r=>r.fig)}
+function gHint(){const n=gQueue().length;document.getElementById('gsh').textContent=n?`${n} שורות מתחת ל-85% ודאות שעוד לא סומנו כנבדקו.`:'כל השורות לבדיקה סומנו כנבדקו.';document.getElementById('gst').disabled=!n}
+function gStart(){GD.q=gQueue();GD.i=0;GD.done=0;GD.fixed=new Set();GD.ed0={};R.forEach(r=>GD.ed0[r.fig]=r.ed?JSON.stringify([r.n,r.L,r.d,r.segs]):'');if(!GD.q.length){gHint();return}gd.hidden=false;gGo()}
+function gGo(){const f=GD.q[GD.i];if(f==null){gEnd();return}const r=BY[f];pick(f,true);flash(f);gRender()}
+function gRender(){const f=GD.q[GD.i];if(f==null)return;const r=BY[f],N=GD.q.length,k=Math.round(GD.i/N*100);
+ const sh=(r.ed||ORIG[f].added)?shape(r):`<img src="${D.SH[D.FS[f]]}" alt="צורת פיגורה ${f}">`;
+ gd.innerHTML=`<div class="gh"><b>בדיקה מודרכת</b><span>${GD.i+1} מתוך ${N} · סומנו ${GD.done}</span><button type="button" class="b" data-g="x">סיים</button></div>
+ <div class="gp"><i style="width:${k}%"></i></div>
+ <div class="gb"><div>${sh}</div><div><div class="gf">פיגורה ${f} <span class="c ${cc(r.cert)}">${r.cert}%</span></div><div class="gm">${esc(r.el)} · ${esc(r.kind)} · Ø${r.d} · ${r.n} יח' · L=${r.L} · ${f1(r.kg)} ק"ג</div><div class="gm hint" style="margin:0">${esc(r.loc)}</div></div>
+ ${r.why?`<div class="gw">${esc(r.why)}</div>`:''}</div>
+ <div class="ga"><button type="button" class="b pri" data-g="ok">נבדק, הבא<kbd>רווח</kbd></button><button type="button" class="b" data-g="ed">ערוך<kbd>E</kbd></button><button type="button" class="b" data-g="nx">דלג<kbd>←</kbd></button><button type="button" class="b" data-g="pv"${GD.i?'':' disabled'}>הקודם<kbd>→</kbd></button></div>`}
+function gEnd(){const fx=R.filter(r=>GD.q.includes(r.fig)&&(r.ed?JSON.stringify([r.n,r.L,r.d,r.segs]):'')!==GD.ed0[r.fig]).length,left=gQueue().length;
+ gd.innerHTML=`<div class="gh"><b>הבדיקה הסתיימה</b><span></span><button type="button" class="b" data-g="x">סגור</button></div><div class="gm">סימנת ${GD.done} שורות כנבדקו ותיקנת ${fx}. ${left?`נשארו ${left} שורות שדילגת עליהן.`:'כל השורות לבדיקה סומנו.'}</div>${left?'<div class="ga"><button type="button" class="b pri" data-g="re">עבור על מה שדילגתי</button></div>':''}`;GD.i=GD.q.length}
+function gAct(a){if(a==='x'){gd.hidden=true;gd.innerHTML='';gHint();return}if(a==='re'){gStart();return}
+ const f=GD.q[GD.i];if(f==null)return;
+ if(a==='ok'){CK[f]=1;lss(SK+'-chk',CK);GD.done++;draw();GD.i++;gGo()}
+ else if(a==='nx'){GD.i++;gGo()}else if(a==='pv'&&GD.i>0){GD.i--;gGo()}else if(a==='ed')openE(f)}
+gd.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(b&&!b.disabled)gAct(b.dataset.g)});
+document.getElementById('gst').onclick=gStart;
+addEventListener('keydown',ev=>{if(gd.hidden||!document.getElementById('mod').hidden||!document.getElementById('pvw').hidden)return;if(ev.target.closest('input,select,textarea,[contenteditable]'))return;
+ const m={' ':'ok','e':'ed','E':'ed','ArrowLeft':'nx','ArrowRight':'pv','Escape':'x'}[ev.key];if(!m||GD.i>=GD.q.length&&m!=='x')return;ev.preventDefault();gAct(m)});
+new MutationObserver(()=>{if(!gd.hidden&&document.getElementById('mod').hidden)gRender()}).observe(document.getElementById('mod'),{attributes:true,attributeFilter:['hidden']});
+gHint();
+document.getElementById('pdfb').onclick=openPv;document.getElementById('pdfb2').onclick=openPv;
+document.getElementById('pvx').onclick=closePv;
+document.getElementById('pvd').onclick=()=>{closePv();document.getElementById('rep').scrollIntoView({behavior:'auto'});makePdf()};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.getElementById('pvw').hidden)closePv()});
 
 draw();setZoom(1);
 }
