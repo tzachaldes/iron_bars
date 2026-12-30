@@ -10,6 +10,7 @@ for i in range(1,len(D['rows'])+1):
 D['SH']=U; D['FS']=FS
 CC=json.load(open('work/callouts.json'))
 D['CB']={c['id']:[c['x']-4980,c['y']-100,c['x1']-4980,c['y1']-100] for c in CC}
+D['SEC']=json.load(open('work/out/secmap.json'))
 data=json.dumps(D,ensure_ascii=False)
 html=r'''<!DOCTYPE html>
 <!-- Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. -->
@@ -197,6 +198,45 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
  body:not(.nosplit) td.loc{max-width:240px;font-size:13.5px;line-height:1.35}
  body:not(.nosplit) .why{font-size:12.5px}
 }
+/* phone layout: applies only on narrow screens, desktop unchanged */
+@media(max-width:700px){
+ .w{padding:0 12px}
+ h1{font-size:28px!important;line-height:1.15}
+ nav.top .w{gap:4px;min-height:48px}
+ nav.top .logo{max-width:96px}
+ #ordS .scroll{overflow:visible}
+ #ordS table,#ordS tbody,#ordS tfoot{display:block;width:100%}
+ #ordS thead{display:none}
+ #tb tr.g,#tb tr.t,#tf tr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+ #tb tr.g td,#tb tr.t td,#tf td{display:block;border:0;padding:6px 2px}
+ #tb tr.g td{font-size:16px;font-weight:800;padding-top:16px}
+ #tb tr:not(.g):not(.t){display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"ck fig cert see" "sh sh sh sh" "d n L tot" "loc loc loc loc";gap:6px 10px;align-items:center;padding:12px 10px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+ #tb tr.ok:not(.g):not(.t){background:color-mix(in srgb,#34c759 12%,var(--card))}
+ #tb tr:not(.g):not(.t) td{display:block;border:0;padding:0;min-width:0}
+ #tb td:nth-child(1){grid-area:ck}#tb td:nth-child(2){grid-area:fig}#tb td:nth-child(3){grid-area:see;justify-self:end}
+ #tb td:nth-child(4){grid-area:sh}#tb td:nth-child(5){grid-area:d}#tb td:nth-child(6){grid-area:n}#tb td:nth-child(7){grid-area:L}
+ #tb td:nth-child(8){display:none!important}#tb td:nth-child(9){grid-area:tot}#tb td:nth-child(10){grid-area:loc}#tb td:nth-child(11){grid-area:cert}
+ #tb td:nth-child(5)::before,#tb td:nth-child(6)::before,#tb td:nth-child(7)::before,#tb td:nth-child(9)::before{display:block;font-size:11.5px;color:var(--mute);font-weight:500;margin-bottom:2px}
+ #tb td:nth-child(5)::before{content:"קוטר"}#tb td:nth-child(6)::before{content:"כמות"}#tb td:nth-child(7)::before{content:"אורך L"}#tb td:nth-child(9)::before{content:"סה\"כ ק\"ג"}
+ #tb td:nth-child(7),#tb td:nth-child(9){font-size:16px;font-weight:700}
+ #tb td.fig button{font-size:18px;font-weight:800}
+ #tb td.ck input{width:24px;height:24px}
+ #tb td.sh button.ed{width:100%}#tb td.sh img,#tb td.sh svg.s{width:100%;max-width:340px;height:auto;aspect-ratio:10/3}
+ #tb .dsel{min-height:40px;font-size:15px}#tb .nin{width:64px;min-height:40px;font-size:15px}
+ #tb td.loc{font-size:13.5px;line-height:1.4;color:var(--mute)}
+ #tb .why{max-width:none}
+ .pw{height:62vh}
+ .pbar{flex-wrap:wrap;gap:6px}
+ .info{max-height:none}
+ .sec .si{width:100%}
+ .gd{inset-inline:8px;bottom:8px;width:auto;max-height:72vh;overflow:auto;padding:12px}
+ .gd .gb .s,.gd .gb img{width:100%;max-width:320px;height:auto}
+ .gd .ga button{flex:1 1 40%}
+ .box{max-height:100vh;border-radius:18px 18px 0 0!important;padding:16px!important}
+ .mod{place-items:end center;padding:0}
+ .pvbar{flex-wrap:wrap}
+ .bars{grid-template-columns:1fr}
+}
 .splb{display:none}
 @media(min-width:1280px){
  .splb{display:inline-flex}
@@ -206,7 +246,7 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
  body:not(.nosplit) #planS{grid-area:plan;position:sticky;top:60px;max-height:calc(100vh - 72px);display:flex;flex-direction:column;overflow:hidden}
  body:not(.nosplit) #planS>.hint{display:none}
  body:not(.nosplit) #planS .pw{flex:1;height:auto;min-height:300px}
- body:not(.nosplit) #planS .info{max-height:32vh;overflow:auto;flex:none}
+ body:not(.nosplit) #planS .info{max-height:46vh;overflow:auto;flex:none}
  body:not(.nosplit) .splb{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
 }
 body.rep .split{display:block!important}body.rep #planS{display:none}
@@ -219,6 +259,9 @@ body.rep .split{display:block!important}body.rep #planS{display:none}
 .gd kbd{font:600 11px system-ui;border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-inline-start:4px;opacity:.75}
 @media(max-width:700px){.gd .gb{grid-template-columns:1fr}.gd kbd{display:none}}
 body.rep .gd{display:none}
+.sec{grid-column:1/-1;margin:4px 0 0;display:grid;gap:4px;justify-items:start}.sec .si{position:relative;width:min(300px,100%);cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:#fff}.sec.big .si{width:min(620px,100%);cursor:zoom-out}
+.sec img{display:block;width:100%;height:auto}.sec .sb{position:absolute;border:2.5px solid #e3120b;border-radius:4px;box-shadow:0 0 0 3px rgba(227,18,11,.18);animation:pg 1.3s ease-out 2;margin:-4px;padding:4px}.sec figcaption{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.sec .sb{animation:none}}
 .pvw{position:fixed;inset:0;z-index:80;background:rgba(20,20,22,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column}.pvw[hidden]{display:none}
 .pvbar{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);color:var(--ink)}.pvbar b{margin-inline-end:auto;font-size:16px}
 .pvs{overflow:auto;flex:1;padding:20px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -344,12 +387,15 @@ function drawPlan(){let h='';const eb=sel?elBox(sel):null;
 function setZoom(z){const c=[pw.scrollLeft+pw.clientWidth/2,pw.scrollTop+pw.clientHeight/2],w0=pi.offsetWidth||1;zoom=Math.max(1,Math.min(6,z));pi.style.width=(zoom*100)+'%';const k=pi.offsetWidth/w0;pw.scrollLeft=c[0]*k-pw.clientWidth/2;pw.scrollTop=c[1]*k-pw.clientHeight/2}
 function focusPt(x,y){if(zoom<2.5){zoom=2.5;pi.style.width='250%'}const s=pi.offsetWidth/1980;pw.scrollLeft=Math.max(0,x*s-pw.clientWidth/2);pw.scrollTop=Math.max(0,y*s-pw.clientHeight/2);
  const old=ps.querySelector('.ping');if(old)old.remove();const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','ping');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',40);ps.appendChild(c);setTimeout(()=>c.remove(),2600)}
+function secHtml(f){const v=D.SEC[f];if(!v)return'';const r=BY[f],n=v[0],hb=v.length>1;
+ return `<figure class="sec"><div class="si" title="לחיצה מגדילה"><img src="sec/S${n}.jpg" alt="חתך 101-${n}" loading="lazy">${hb?`<span class="sb" style="left:${v[1]*100}%;top:${v[2]*100}%;width:${v[3]*100}%;height:${v[4]*100}%"></span>`:''}</div><figcaption>חתך 101-${n}${hb?' · המוט מסומן באדום':' · לא מצאתי את הכיתוב בחתך, זה החתך של הקורה'}</figcaption></figure>`}
+document.addEventListener('click',ev=>{const s=ev.target.closest('.sec .si');if(s)s.parentElement.classList.toggle('big')});
 function showInfo(f){const r=BY[f];curF=f;
  const sibs=R.filter(q=>q.el===r.el);const kg=sibs.reduce((a,q)=>a+q.kg,0);
- info.hidden=false;info.innerHTML=`<img src="${D.SH[D.FS[f]]}" alt=""><div><b class="big">פיגורה ${f} · ${r.n} × Ø${r.d} · L=${r.L}</b><div>${esc(r.kind)} · ${esc(r.loc)} · ${f1(r.kg)} ק"ג · <span class="c ${cc(r.cert)}">${r.cert}%</span></div><div class="hint" style="margin:0">${esc(r.el)} · ${esc(EL[r.el].name)} · ${sibs.length} פיגורות, ${t2(kg)} טון</div>${r.cert<85&&r.why?`<div class="why">${esc(r.why)}</div>`:''}</div><div class="acts"><button type="button" class="b" data-row="${f}">הצג בטבלה</button><button type="button" class="b" data-sel="${esc(r.el)}">סמן את כל ${esc(r.el)}</button></div>`;
+ info.hidden=false;info.innerHTML=`<img src="${D.SH[D.FS[f]]}" alt=""><div><b class="big">פיגורה ${f} · ${r.n} × Ø${r.d} · L=${r.L}</b><div>${esc(r.kind)} · ${esc(r.loc)} · ${f1(r.kg)} ק"ג · <span class="c ${cc(r.cert)}">${r.cert}%</span></div><div class="hint" style="margin:0">${esc(r.el)} · ${esc(EL[r.el].name)} · ${sibs.length} פיגורות, ${t2(kg)} טון</div>${r.cert<85&&r.why?`<div class="why">${esc(r.why)}</div>`:''}</div><div class="acts"><button type="button" class="b" data-row="${f}">הצג בטבלה</button><button type="button" class="b" data-sel="${esc(r.el)}">סמן את כל ${esc(r.el)}</button></div>${secHtml(f)}`;
  drawPlan()}
 function pick(f,scrollPlan){const r=BY[f];if(!r)return;showInfo(f);
- if(scrollPlan){let b=r.cid&&D.CB[r.cid]?D.CB[r.cid]:elBox(r.el);if(!r.cid&&b){sel=r.el;drawPlan()}
+ if(scrollPlan){let b=r.cid&&D.CB[r.cid]?D.CB[r.cid]:elBox(r.el);if(sel!==r.el){sel=r.el;drawPlan()}else if(r.cid)drawPlan()
   if(!isSplit())document.querySelector('.plan').scrollIntoView({behavior:'auto',block:'start'});if(b){focusPt((b[0]+b[2])/2,(b[1]+b[3])/2)}}}
 const isSplit=()=>matchMedia('(min-width:1280px)').matches&&!document.body.classList.contains('nosplit');
 if(lsg(SK+'-nosplit'))document.body.classList.add('nosplit');
@@ -518,7 +564,7 @@ function gRender(){const f=GD.q[GD.i];if(f==null)return;const r=BY[f],N=GD.q.len
  gd.innerHTML=`<div class="gh"><b>בדיקה מודרכת</b><span>${GD.i+1} מתוך ${N} · סומנו ${GD.done}</span><button type="button" class="b" data-g="x">סיים</button></div>
  <div class="gp"><i style="width:${k}%"></i></div>
  <div class="gb"><div>${sh}</div><div><div class="gf">פיגורה ${f} <span class="c ${cc(r.cert)}">${r.cert}%</span></div><div class="gm">${esc(r.el)} · ${esc(r.kind)} · Ø${r.d} · ${r.n} יח' · L=${r.L} · ${f1(r.kg)} ק"ג</div><div class="gm hint" style="margin:0">${esc(r.loc)}</div></div>
- ${r.why?`<div class="gw">${esc(r.why)}</div>`:''}</div>
+ ${r.why?`<div class="gw">${esc(r.why)}</div>`:''}${r.cid&&D.CB[r.cid]?'':secHtml(f)}</div>
  <div class="ga"><button type="button" class="b pri" data-g="ok">נבדק, הבא<kbd>רווח</kbd></button><button type="button" class="b" data-g="ed">ערוך<kbd>E</kbd></button><button type="button" class="b" data-g="nx">דלג<kbd>←</kbd></button><button type="button" class="b" data-g="pv"${GD.i?'':' disabled'}>הקודם<kbd>→</kbd></button></div>`}
 function gEnd(){const fx=R.filter(r=>GD.q.includes(r.fig)&&(r.ed?JSON.stringify([r.n,r.L,r.d,r.segs]):'')!==GD.ed0[r.fig]).length,left=gQueue().length;
  gd.innerHTML=`<div class="gh"><b>הבדיקה הסתיימה</b><span></span><button type="button" class="b" data-g="x">סגור</button></div><div class="gm">סימנת ${GD.done} שורות כנבדקו ותיקנת ${fx}. ${left?`נשארו ${left} שורות שדילגת עליהן.`:'כל השורות לבדיקה סומנו.'}</div>${left?'<div class="ga"><button type="button" class="b pri" data-g="re">עבור על מה שדילגתי</button></div>':''}`;GD.i=GD.q.length}
