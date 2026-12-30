@@ -1,4 +1,6 @@
 # RebarOS — Rebar Order Automation from Structural PDFs
+
+> © 2026 Tzach Aldes (צח אלדס). All rights reserved. See [LICENSE](LICENSE).
 **Last updated: April 2026 session series**
 
 ## What this is

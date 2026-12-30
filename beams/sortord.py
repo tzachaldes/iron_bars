@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json,re
 P='work/out/order.json'; D=json.load(open(P))
 def key(code):

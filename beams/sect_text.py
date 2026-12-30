@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json,collections,re,sys
 W=json.load(open('work/words.json'))
 labs=[w for w in W if re.fullmatch(r'101-\d+-A',w[4]) and w[0]<4950]

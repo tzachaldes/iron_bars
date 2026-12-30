@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import pymupdf as fitz, sys, json, numpy as np
 from rapidocr_onnxruntime import RapidOCR
 pdf=sys.argv[1]; x0,y0,x1,y1,z=map(float,sys.argv[2:7]); out=sys.argv[7]

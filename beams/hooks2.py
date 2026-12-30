@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import pymupdf as fitz, json, numpy as np, sys
 p=fitz.open('work/input.pdf')[0]
 C=json.load(open('work/callouts.json'))
