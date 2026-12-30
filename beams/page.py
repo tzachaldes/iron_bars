@@ -177,7 +177,7 @@ function shape(r){
  const W=210,H=64,s=r.segs;
  if(r.shape==='stirrup'){const [w,h]=s,k=Math.min(130/Math.max(w,1),44/Math.max(h,1),1.2),rw=Math.max(14,w*k),rh=Math.max(14,h*k),x=(W-rw)/2-30,y=(H-rh)/2;
   return `<svg class="s" viewBox="0 0 ${W} ${H}"><rect x="${x}" y="${y}" width="${rw}" height="${rh}" rx="3"/><path d="M${x+2} ${y+9} l9 -9 M${x+6} ${y+12} l9 -9"/><text x="${x+rw/2}" y="${y-2>9?y-2:y+rh+11}" text-anchor="middle">${w}</text><text x="${x+rw+4}" y="${y+rh/2+4}">${h}</text><text x="${W-4}" y="${H/2+4}" text-anchor="end">L=${r.L}</text></svg>`}
- if(r.shape==='tie'){return `<svg class="s" viewBox="0 0 ${W} ${H}"><path d="M40 34 h130 M40 34 a7 7 0 0 1 0 -14 M170 34 a7 7 0 0 0 0 -14"/><text x="105" y="52" text-anchor="middle">${s[0]} · L=${r.L}</text></svg>`}
+ if(r.shape==='tie'){return `<svg class="s" viewBox="0 0 ${W} ${H}"><path d="M52 18 v6 a10 10 0 0 0 10 10 h86 a10 10 0 0 0 10 -10 v-6"/><text x="105" y="54" text-anchor="middle">L=${r.L} · ${s[0]}</text></svg>`}
  return poly(r.segs,r.ang||defAng(r.segs),W,H)}
 function defAng(s){if(s.length<2)return [];return s.slice(1).map(()=>90)}
 function poly(s,ang,W,H,lt){const main=s.indexOf(Math.max(...s));let h=0;for(let k=0;k<main;k++)h-=ang[k];
