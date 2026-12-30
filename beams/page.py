@@ -182,6 +182,21 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
 #h_del{color:var(--red)}
 .pdfz{text-align:center;padding:10px 0 4px}#pdfb{font-size:19px;min-height:56px;padding:0 40px!important}
 #pdfmsg{display:block;margin-top:8px}
+/* headers bigger + compact split */
+#ordS th{font-size:15px;font-weight:800;color:var(--ink)}
+@media(min-width:1280px){
+ body:not(.nosplit) .split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:0 14px}
+ body:not(.nosplit) #ordS table{font-size:14px}
+ body:not(.nosplit) #ordS th{font-size:14px;padding:6px 5px;white-space:normal;line-height:1.2}
+ body:not(.nosplit) #ordS td{padding:5px 5px}
+ body:not(.nosplit) td.sh img{width:170px;height:51px}
+ body:not(.nosplit) td.sh svg.s,body:not(.nosplit) .ed svg.s{width:170px;height:51px}
+ body:not(.nosplit) button.see{font-size:13px;padding:3px 10px;min-height:32px}
+ body:not(.nosplit) .dsel,body:not(.nosplit) .nin{font-size:14px;min-height:34px}
+ body:not(.nosplit) .nin{width:60px}
+ body:not(.nosplit) td.loc{max-width:240px;font-size:13.5px;line-height:1.35}
+ body:not(.nosplit) .why{font-size:12.5px}
+}
 .splb{display:none}
 @media(min-width:1280px){
  .splb{display:inline-flex}
@@ -222,7 +237,7 @@ body.rep .gd{display:none}
 .pdfp .ft{position:absolute;bottom:18px;left:44px;right:44px;display:flex;justify-content:space-between;color:#86868b;font-size:11px}
 .pdfp .big{font-size:44px;font-weight:800;line-height:1}
 </style></head><body>
-<nav class="top"><div class="w"><b><a href="../home/index.html" style="font-size:19px;font-weight:800;padding:0">RebarOS</a></b><a href="#hdr">פרטי הזמנה</a><a href="#planS">תוכנית</a><a href="#ordS">הזמנה</a><a href="#rep">דוח</a><button type="button" class="b" id="pdfb2">הפק דוח</button><label class="logo" id="logoL" title="הוסף לוגו חברה"><input type="file" id="logoF" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden><img id="logoI" alt="לוגו החברה" hidden><span id="logoT">+ לוגו</span></label><button type="button" id="logoX" class="lx" hidden aria-label="הסר לוגו">✕</button></div></nav>
+<nav class="top"><div class="w"><b><a href="../home/index.html" style="font-size:19px;font-weight:800;padding:0">RebarOS</a></b><a href="#hdr">פרטי הזמנה</a><a href="#planS">תוכנית</a><a href="#ordS">הזמנה</a><a href="#rep">דוח</a><button type="button" class="b" id="pdfb2">הפק דוח</button><label class="logo" id="logoL" title="לוגו חברה"><input type="file" id="logoF" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden><img id="logoI" alt="לוגו חברה" hidden><span id="logoT">לוגו חברה</span></label><button type="button" id="logoX" class="lx" hidden aria-label="הסר לוגו">✕</button></div></nav>
 <header class="w"><span class="tab">טיוטה לבדיקה</span>
 <h1 id="ttl">הזמנת ברזל</h1>
 <p class="sub">טיוטה שהופקה מתוכנית ברזל קורות. לא נשלח לספק.</p>
@@ -305,7 +320,7 @@ function list(){const e=fel.value,d=fd.value,k=fk.value,cv=fc.value,c=+cv||0,s=q
 function draw(){top();if(typeof report==='function'&&document.getElementById('h_waste'))report();const L=list();let h='',cur=null,sub=0;
  const close=()=>{if(cur!==null)h+=`<tr class="t"><td colspan="8">סה"כ ${esc(cur)}</td><td class="n">${f1(sub)}</td><td colspan="2">${t2(sub)} טון</td></tr>`};
  L.forEach(r=>{if(r.el!==cur){close();cur=r.el;sub=0;h+=`<tr class="g"><td colspan="11">${esc(r.el)} · ${esc(EL[r.el].name)}</td></tr>`}sub+=r.kg;
-  h+=`<tr id="r${r.fig}"${CK[r.fig]?' class="ok"':''}><td class="ck"><input type="checkbox" class="cb" data-f="${r.fig}" aria-label="נבדק פיגורה ${r.fig}"${CK[r.fig]?' checked':''}></td><td class="fig"><button type="button" data-f="${r.fig}" title="הצג בתוכנית">${r.fig}</button></td><td><button type="button" class="see" data-f="${r.fig}">ראה בתכנית</button></td><td class="sh"><button type="button" class="ed" data-e="${r.fig}" title="ערוך צורה">${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" width="200" height="60" alt="צורת פיגורה ${r.fig}" loading="lazy">`}<span class="pen">${ORIG[r.fig].added?"נוסף · ":r.ed?"נערך · ":""}ערוך</span></button></td><td class="n"><select class="dsel" data-f="${r.fig}" aria-label="קוטר פיגורה ${r.fig}">${[8,10,12,14,16,18,20,22,25,28,32,36,40].map(d=>`<option value="${d}"${d===r.d?' selected':''}>Ø${d}</option>`).join('')}</select></td><td class="n"><input type="number" class="nin" data-f="${r.fig}" value="${r.n}" min="0" max="9999" step="1" inputmode="numeric" aria-label="כמות פיגורה ${r.fig}"></td><td class="n">${r.L}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td><td class="loc">${esc(r.kind)} · ${esc(r.loc)}</td><td><span class="c ${cc(r.cert)}">${r.cert}%</span>${r.cert<85&&r.why?`<span class="why">${esc(r.why)}</span>`:''}</td></tr>`});
+  h+=`<tr id="r${r.fig}"${CK[r.fig]?' class="ok"':''}><td class="ck"><input type="checkbox" class="cb" data-f="${r.fig}" aria-label="נבדק פיגורה ${r.fig}"${CK[r.fig]?' checked':''}></td><td class="fig"><button type="button" data-f="${r.fig}" title="הצג בתוכנית">${r.fig}</button></td><td><button type="button" class="see" data-f="${r.fig}" aria-label="ראה פיגורה ${r.fig} בתכנית" title="ראה בתכנית">ראה בתכנית</button></td><td class="sh"><button type="button" class="ed" data-e="${r.fig}" title="ערוך צורה">${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" width="200" height="60" alt="צורת פיגורה ${r.fig}" loading="lazy">`}<span class="pen">${ORIG[r.fig].added?"נוסף · ":r.ed?"נערך · ":""}ערוך</span></button></td><td class="n"><select class="dsel" data-f="${r.fig}" aria-label="קוטר פיגורה ${r.fig}">${[8,10,12,14,16,18,20,22,25,28,32,36,40].map(d=>`<option value="${d}"${d===r.d?' selected':''}>Ø${d}</option>`).join('')}</select></td><td class="n"><input type="number" class="nin" data-f="${r.fig}" value="${r.n}" min="0" max="9999" step="1" inputmode="numeric" aria-label="כמות פיגורה ${r.fig}"></td><td class="n">${r.L}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td><td class="loc">${esc(r.kind)} · ${esc(r.loc)}</td><td><span class="c ${cc(r.cert)}">${r.cert}%</span>${r.cert<85&&r.why?`<span class="why">${esc(r.why)}</span>`:''}</td></tr>`});
  close();document.getElementById('tb').innerHTML=h||'<tr><td colspan="11">אין שורות שמתאימות לסינון</td></tr>';
  const T=L.reduce((a,r)=>a+r.kg,0);document.getElementById('tf').innerHTML=`<tr><td colspan="8">סה"כ ${L.length===R.length?'הזמנה':'בסינון'} (${L.length} שורות)</td><td class="n">${f1(T)}</td><td colspan="2">${(T/1000).toFixed(2)} טון</td></tr>`;
  const bd={};L.forEach(r=>{bd[r.d]=bd[r.d]||[0,0];bd[r.d][0]+=r.kg;bd[r.d][1]+=r.n*r.L/100});
