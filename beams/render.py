@@ -5,11 +5,12 @@ from shapes import bar, stirrup, _canvas, _txt
 D=json.load(open('work/out/order.json'))
 def tie(path,L,inner):
     import math
-    im,d=_canvas(); y=50; r=12; xl,xr=66,234
-    pts=[(xl,y-r-8),(xl,y-r)]+[(xl+r-r*math.cos(t/10*math.pi/2),y-r+r*math.sin(t/10*math.pi/2)) for t in range(11)]
-    pts+=[(xr-r,y)]+[(xr-r+r*math.sin(t/10*math.pi/2),y-r+r*math.cos(t/10*math.pi/2)) for t in range(11)]+[(xr,y-r-8)]
+    im,d=_canvas(); y=22; r=12; xl,xr=60,240; t=20
+    a=lambda cx,sg:[(cx-sg*r*math.sin(k/16*math.pi),y+r-r*math.cos(k/16*math.pi)) for k in range(17)]
+    pts=[(xl+r+t,y+2*r),(xl+r,y+2*r)]+[(xl+r-r*math.sin(k/16*math.pi),y+r+r*math.cos(k/16*math.pi)) for k in range(17)]
+    pts+=[(xr-r,y)]+[(xr-r+r*math.sin(k/16*math.pi),y+r-r*math.cos(k/16*math.pi)) for k in range(17)]+[(xr-r-t,y+2*r)]
     d.line(pts,fill='black',width=5,joint='curve')
-    _txt(d,(150,y+22),f'L={L} · {inner}'); im.save(path)
+    _txt(d,(150,y+2*r+24),f'L={L} · {inner}'); im.save(path)
 for r in D['rows']:
     p=f"work/out/shapes/F{r['fig']}.png"
     if r['shape']=='stirrup': stirrup(p,r['segs'][0],r['segs'][1],r['L'])

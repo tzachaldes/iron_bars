@@ -52,13 +52,14 @@ td{border-bottom:1px solid var(--line);padding:6px;vertical-align:middle}
 td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.g td{background:var(--panel);font-weight:700;border-bottom:0;padding-top:12px}
 tr.t td{font-weight:700;border-bottom:2px solid var(--ink)}
-.plan{position:relative}.pw{overflow:auto;height:min(78vh,900px);border:1px solid var(--line);background:#fff;touch-action:pan-x pan-y}
+.plan{position:relative}.pw{direction:ltr;overflow:auto;height:min(78vh,900px);border:1px solid var(--line);background:#fff;touch-action:pan-x pan-y}
 .pi{position:relative;transform-origin:0 0}.pi img{display:block;width:100%;height:auto;user-select:none}
 .pi svg{position:absolute;inset:0;width:100%;height:100%}
-.mk rect{fill:rgba(46,111,142,.13);stroke:#2e6f8e;stroke-width:1.6;cursor:pointer}
-.mk.m rect{fill:rgba(240,160,0,.16);stroke:#c98a00}.mk.l rect{fill:rgba(227,18,11,.14);stroke:#e3120b}
+.mk rect{fill:transparent;stroke:#2e6f8e;stroke-width:1.4;cursor:pointer}.mk .lk{stroke:#2e6f8e;stroke-width:1.2}.mk.m .lk{stroke:#c98a00}.mk.l .lk{stroke:#e3120b}
+.mk.m rect{stroke:#c98a00}.mk.l rect{stroke:#e3120b}
 .mk text{font:700 11px Heebo,Arial;fill:#fff;pointer-events:none}.mk circle{fill:#2e6f8e;cursor:pointer}.mk.m circle{fill:#c98a00}.mk.l circle{fill:#e3120b}
-.mk.dim{opacity:.18}.mk.on rect{stroke-width:3.5;fill:rgba(227,18,11,.28)}.mk.on circle{r:12}
+.mk.dim{opacity:.18}.mk.on rect{stroke-width:3}.mk.on circle{r:12}
+.ping{fill:none;stroke:#0071e3;stroke-width:5;animation:pg 1.3s ease-out 2}@keyframes pg{from{r:60;opacity:1}to{r:14;opacity:.2}}@media(prefers-reduced-motion:reduce){.ping{animation:none}}
 .eb{fill:none;stroke:#e3120b;stroke-width:2.5;stroke-dasharray:8 5;pointer-events:none}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .pbar button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -87,6 +88,7 @@ td.fig button{font:inherit;font-weight:700;color:var(--slate);background:none;bo
 .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.b.on{background:var(--red);border-color:var(--red)}
 .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:800px){.rg{grid-template-columns:1fr}}
 .rg h3{display:inline-block;background:#26313a;color:#fff;font-size:15px;margin:0;padding:6px 16px;border-radius:8px 8px 0 0}
+.nin{width:72px;text-align:center;font:inherit;font-size:16px;font-weight:700;min-height:40px;padding:2px 4px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}body.rep .nin{border-color:transparent;-moz-appearance:textfield}body.rep .nin::-webkit-inner-spin-button{display:none}
 .dsel{font:inherit;font-size:16px;min-height:40px;padding:2px 4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}body.rep .dsel{border-color:transparent;appearance:none}
 .rt{border:1px solid var(--line)}.rt th{position:static;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);font-size:15px}.rt td,.rt th{padding:8px}
 .rt tr.t td,.rt tr.t th{background:var(--panel);font-weight:700;border-top:2px solid var(--ink)}
@@ -149,7 +151,7 @@ section.w,#hdr{background:var(--card);border-radius:22px;padding:26px clamp(16px
 section.w>h2,#hdr>h2{font-size:28px;font-weight:800;margin:0 0 4px}
 .hint{font-size:15px}
 .bars{background:none;padding:0;gap:4px}.bar{border-radius:10px;padding:6px 8px}.bar i{height:10px;border-radius:999px;background:var(--blue)}.bar.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}.bar.on i{background:var(--blue)}
-select,input,textarea,button.b,.hg input,.hg textarea,.sg input,.sg select,.box select,.box input,.dsel{border-radius:12px!important;border:1px solid var(--line)!important;background:var(--card)!important}
+select,input,textarea,button.b,.hg input,.hg textarea,.sg input,.sg select,.box select,.box input,.dsel,.nin{border-radius:12px!important;border:1px solid var(--line)!important;background:var(--card)!important}
 button.b,.pbar button,.sg button,.box .row button{border-radius:999px!important;font-weight:600;padding-inline:18px!important;border:0!important;background:var(--panel)!important;color:var(--ink)!important}
 button.b:hover,.pbar button:hover{filter:brightness(.96)}
 #copy,#msave,#repv,#addfig,#pdfb,.box .row .b,.info .acts .b:first-child{background:var(--blue)!important;color:#fff!important}
@@ -254,7 +256,7 @@ function shape(r){
  const W=210,H=64,s=r.segs;
  if(r.shape==='stirrup'){const [w,h]=s,k=Math.min(130/Math.max(w,1),44/Math.max(h,1),1.2),rw=Math.max(14,w*k),rh=Math.max(14,h*k),x=(W-rw)/2-30,y=(H-rh)/2;
   return `<svg class="s" viewBox="0 0 ${W} ${H}"><rect x="${x}" y="${y}" width="${rw}" height="${rh}" rx="3"/><path d="M${x+2} ${y+9} l9 -9 M${x+6} ${y+12} l9 -9"/><text x="${x+rw/2}" y="${y-2>9?y-2:y+rh+11}" text-anchor="middle">${w}</text><text x="${x+rw+4}" y="${y+rh/2+4}">${h}</text><text x="${W-4}" y="${H/2+4}" text-anchor="end">L=${r.L}</text></svg>`}
- if(r.shape==='tie'){return `<svg class="s" viewBox="0 0 ${W} ${H}"><path d="M52 18 v6 a10 10 0 0 0 10 10 h86 a10 10 0 0 0 10 -10 v-6"/><text x="105" y="54" text-anchor="middle">L=${r.L} · ${s[0]}</text></svg>`}
+ if(r.shape==='tie'){return `<svg class="s" viewBox="0 0 ${W} ${H}"><path d="M78 34 h-16 a10 10 0 0 1 0 -20 h86 a10 10 0 0 1 0 20 h-16"/><text x="105" y="56" text-anchor="middle">L=${r.L} · ${s[0]}</text></svg>`}
  return poly(r.segs,r.ang||defAng(r.segs),W,H)}
 function defAng(s){if(s.length<2)return [];return s.slice(1).map(()=>90)}
 function poly(s,ang,W,H,lt){const main=s.indexOf(Math.max(...s));let h=0;for(let k=0;k<main;k++)h-=ang[k];
@@ -272,7 +274,7 @@ function list(){const e=fel.value,d=fd.value,k=fk.value,cv=fc.value,c=+cv||0,s=q
 function draw(){top();if(typeof report==='function'&&document.getElementById('h_waste'))report();const L=list();let h='',cur=null,sub=0;
  const close=()=>{if(cur!==null)h+=`<tr class="t"><td colspan="8">סה"כ ${esc(cur)}</td><td class="n">${f1(sub)}</td><td colspan="2">${t2(sub)} טון</td></tr>`};
  L.forEach(r=>{if(r.el!==cur){close();cur=r.el;sub=0;h+=`<tr class="g"><td colspan="11">${esc(r.el)} · ${esc(EL[r.el].name)}</td></tr>`}sub+=r.kg;
-  h+=`<tr id="r${r.fig}"${CK[r.fig]?' class="ok"':''}><td class="ck"><input type="checkbox" class="cb" data-f="${r.fig}" aria-label="נבדק פיגורה ${r.fig}"${CK[r.fig]?' checked':''}></td><td class="fig"><button type="button" data-f="${r.fig}" title="הצג בתוכנית">${r.fig}</button></td><td><button type="button" class="see" data-f="${r.fig}">ראה בתכנית</button></td><td class="sh"><button type="button" class="ed" data-e="${r.fig}" title="ערוך צורה">${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" width="200" height="60" alt="צורת פיגורה ${r.fig}" loading="lazy">`}<span class="pen">${ORIG[r.fig].added?"נוסף · ":r.ed?"נערך · ":""}ערוך</span></button></td><td class="n"><select class="dsel" data-f="${r.fig}" aria-label="קוטר פיגורה ${r.fig}">${[8,10,12,14,16,18,20,22,25,28,32,36,40].map(d=>`<option value="${d}"${d===r.d?' selected':''}>Ø${d}</option>`).join('')}</select></td><td class="n">${r.n}</td><td class="n">${r.L}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td><td class="loc">${esc(r.kind)} · ${esc(r.loc)}</td><td><span class="c ${cc(r.cert)}">${r.cert}%</span>${r.cert<85&&r.why?`<span class="why">${esc(r.why)}</span>`:''}</td></tr>`});
+  h+=`<tr id="r${r.fig}"${CK[r.fig]?' class="ok"':''}><td class="ck"><input type="checkbox" class="cb" data-f="${r.fig}" aria-label="נבדק פיגורה ${r.fig}"${CK[r.fig]?' checked':''}></td><td class="fig"><button type="button" data-f="${r.fig}" title="הצג בתוכנית">${r.fig}</button></td><td><button type="button" class="see" data-f="${r.fig}">ראה בתכנית</button></td><td class="sh"><button type="button" class="ed" data-e="${r.fig}" title="ערוך צורה">${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" width="200" height="60" alt="צורת פיגורה ${r.fig}" loading="lazy">`}<span class="pen">${ORIG[r.fig].added?"נוסף · ":r.ed?"נערך · ":""}ערוך</span></button></td><td class="n"><select class="dsel" data-f="${r.fig}" aria-label="קוטר פיגורה ${r.fig}">${[8,10,12,14,16,18,20,22,25,28,32,36,40].map(d=>`<option value="${d}"${d===r.d?' selected':''}>Ø${d}</option>`).join('')}</select></td><td class="n"><input type="number" class="nin" data-f="${r.fig}" value="${r.n}" min="0" max="9999" step="1" inputmode="numeric" aria-label="כמות פיגורה ${r.fig}"></td><td class="n">${r.L}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td><td class="loc">${esc(r.kind)} · ${esc(r.loc)}</td><td><span class="c ${cc(r.cert)}">${r.cert}%</span>${r.cert<85&&r.why?`<span class="why">${esc(r.why)}</span>`:''}</td></tr>`});
  close();document.getElementById('tb').innerHTML=h||'<tr><td colspan="11">אין שורות שמתאימות לסינון</td></tr>';
  const T=L.reduce((a,r)=>a+r.kg,0);document.getElementById('tf').innerHTML=`<tr><td colspan="8">סה"כ ${L.length===R.length?'הזמנה':'בסינון'} (${L.length} שורות)</td><td class="n">${f1(T)}</td><td colspan="2">${(T/1000).toFixed(2)} טון</td></tr>`;
  const bd={};L.forEach(r=>{bd[r.d]=bd[r.d]||[0,0];bd[r.d][0]+=r.kg;bd[r.d][1]+=r.n*r.L/100});
@@ -290,18 +292,19 @@ function elBox(e){const b=R.filter(r=>r.el===e&&r.cid&&D.CB[r.cid]).map(r=>D.CB[
 function drawPlan(){let h='';const eb=sel?elBox(sel):null;
  if(eb)h+=`<rect class="eb" x="${eb[0]}" y="${eb[1]}" width="${eb[2]-eb[0]}" height="${eb[3]-eb[1]}"/>`;
  mkRows.forEach(r=>{const [x0,y0,x1,y1]=D.CB[r.cid];const dim=(sel&&r.el!==sel)||(onlyC&&r.cert>=85);
-  const cx=x0-9,cy=y0+(y1-y0)/2;
-  h+=`<g class="mk ${r.cert>=90?'':cc(r.cert)}${dim?' dim':''}${curF===r.fig?' on':''}" data-f="${r.fig}"><rect x="${x0-3}" y="${y0-3}" width="${x1-x0+6}" height="${y1-y0+6}" rx="2"/><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle">${r.fig}</text></g>`});
+  const vt=(y1-y0)>(x1-x0);const cx=vt?x0+(x1-x0)/2:x0-17,cy=vt?y0-17:y0+(y1-y0)/2;
+  h+=`<g class="mk ${r.cert>=90?'':cc(r.cert)}${dim?' dim':''}${curF===r.fig?' on':''}" data-f="${r.fig}"><rect x="${x0-3}" y="${y0-3}" width="${x1-x0+6}" height="${y1-y0+6}" rx="2"/><line class="lk" x1="${vt?cx:x0-3}" y1="${vt?y0-3:cy}" x2="${vt?cx:cx+9}" y2="${vt?cy+9:cy}"/><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle">${r.fig}</text></g>`});
  ps.innerHTML=h;document.getElementById('pel').textContent=sel?('מסומן: '+sel+' · '+EL[sel].name):''}
 function setZoom(z){const c=[pw.scrollLeft+pw.clientWidth/2,pw.scrollTop+pw.clientHeight/2],w0=pi.offsetWidth||1;zoom=Math.max(1,Math.min(6,z));pi.style.width=(zoom*100)+'%';const k=pi.offsetWidth/w0;pw.scrollLeft=c[0]*k-pw.clientWidth/2;pw.scrollTop=c[1]*k-pw.clientHeight/2}
-function focusPt(x,y){if(zoom<2.5)setZoom(2.5);const s=pi.offsetWidth/1980;pw.scrollTo({left:x*s-pw.clientWidth/2,top:y*s-pw.clientHeight/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function focusPt(x,y){if(zoom<2.5){zoom=2.5;pi.style.width='250%'}const s=pi.offsetWidth/1980;pw.scrollLeft=Math.max(0,x*s-pw.clientWidth/2);pw.scrollTop=Math.max(0,y*s-pw.clientHeight/2);
+ const old=ps.querySelector('.ping');if(old)old.remove();const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','ping');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',40);ps.appendChild(c);setTimeout(()=>c.remove(),2600)}
 function showInfo(f){const r=BY[f];curF=f;
  const sibs=R.filter(q=>q.el===r.el);const kg=sibs.reduce((a,q)=>a+q.kg,0);
  info.hidden=false;info.innerHTML=`<img src="${D.SH[D.FS[f]]}" alt=""><div><b class="big">פיגורה ${f} · ${r.n} × Ø${r.d} · L=${r.L}</b><div>${esc(r.kind)} · ${esc(r.loc)} · ${f1(r.kg)} ק"ג · <span class="c ${cc(r.cert)}">${r.cert}%</span></div><div class="hint" style="margin:0">${esc(r.el)} · ${esc(EL[r.el].name)} · ${sibs.length} פיגורות, ${t2(kg)} טון</div>${r.cert<85&&r.why?`<div class="why">${esc(r.why)}</div>`:''}</div><div class="acts"><button type="button" class="b" data-row="${f}">הצג בטבלה</button><button type="button" class="b" data-sel="${esc(r.el)}">סמן את כל ${esc(r.el)}</button></div>`;
  drawPlan()}
 function pick(f,scrollPlan){const r=BY[f];if(!r)return;showInfo(f);
  if(scrollPlan){let b=r.cid&&D.CB[r.cid]?D.CB[r.cid]:elBox(r.el);if(!r.cid&&b){sel=r.el;drawPlan()}
-  if(b){focusPt((b[0]+b[2])/2,(b[1]+b[3])/2)}document.querySelector('.plan').scrollIntoView({behavior:'auto',block:'start'})}}
+  document.querySelector('.plan').scrollIntoView({behavior:'auto',block:'start'});if(b){focusPt((b[0]+b[2])/2,(b[1]+b[3])/2)}}}
 ps.addEventListener('click',ev=>{const g=ev.target.closest('.mk');if(g)pick(+g.dataset.f,false)});
 info.addEventListener('click',ev=>{const a=ev.target.closest('[data-row]'),b=ev.target.closest('[data-sel]');
  if(a){const f=+a.dataset.row;if(list().every(r=>r.fig!==f)){fel.value='';fd.value='';fk.value='';fc.value='';q.value='';sel=''}draw();const tr=document.getElementById('r'+f);if(tr){tr.classList.add('flash');tr.scrollIntoView({block:'center'});setTimeout(()=>tr.classList.remove('flash'),2500)}}
@@ -393,6 +396,12 @@ document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.c
  else{const e=ED[f]||{segs:r.segs.slice(),ang:r.ang?r.ang.slice():null,shape:r.shape,L:r.L,n:r.n,d:r.d,loc:r.loc};e.d=d;ED[f]=e;lss(SK,ED);applyEd(r)}
  draw();flash(f)});
 
+document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.closest('input.nin');if(!t)return;const f=+t.dataset.f,r=BY[f];let n=Math.round(+t.value);
+ if(!isFinite(n)||n<0){t.value=r.n;return}
+ if(ORIG[f].added){r.n=n;r.kg=Math.round(n*r.L/100*kgm(r.d)*10)/10;const a=ADD.find(x=>x.fig===f);if(a){a.n=n;a.kg=r.kg}lss(SK+'-add',ADD)}
+ else{const e=ED[f]||{segs:r.segs.slice(),ang:r.ang?r.ang.slice():null,shape:r.shape,L:r.L,n:r.n,d:r.d,loc:r.loc};e.n=n;ED[f]=e;lss(SK,ED);applyEd(r)}
+ draw();flash(f)});
+document.getElementById('tb').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest('input.nin'))ev.target.blur()});
 document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.closest('input.cb');if(!t)return;const f=+t.dataset.f;
  if(t.checked)CK[f]=1;else delete CK[f];lss(SK+'-chk',CK);t.closest('tr').classList.toggle('ok',t.checked);top()});
 document.getElementById('tb').addEventListener('click',ev=>{const b=ev.target.closest('button.see');if(b)pick(+b.dataset.f,true)});
@@ -429,7 +438,7 @@ function pdfPages(){const g=i=>esc(document.getElementById(i).value||''),dt=v=>v
  const rowH=it=>it.t==='g'?`<tr class="g"><td colspan="8">${esc(it.el)} · ${esc(EL[it.el].name)}</td></tr>`:it.t==='t'?`<tr class="t"><td colspan="7">סה"כ ${esc(it.el)}</td><td class="n">${f1(it.kg)}</td></tr>`:
   (r=>`<tr><td><b>${r.fig}</b></td><td>${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" alt="">`}</td><td>${esc(r.kind)} · ${esc(r.loc)}</td><td class="n">${r.d}</td><td class="n">${r.L}</td><td class="n">${r.n}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td></tr>`)(it.r);
  const all=[p1].concat(pages.map(p=>`<table>${head}<tbody>${p.map(rowH).join('')}</tbody></table>`));
- const N=all.length;return all.map((c,i)=>`<div class="pg">${LOGO?`<img class="lg" src="${LOGO}" alt="">`:''}${c}<div class="ft"><span>${g('h_name')||'הזמנת ברזל'}${g('h_no')?' · הזמנה '+g('h_no'):''}</span><span>עמוד ${i+1} מתוך ${N}</span></div></div>`)}
+ const N=all.length;return all.map((c,i)=>`<div class="pg">${LOGO?`<img class="lg" src="${LOGO}" alt="">`:''}${c}<div class="ft"><span>© 2026 צח אלדס · RebarOS</span><span>${g('h_name')||'הזמנת ברזל'}${g('h_no')?' · הזמנה '+g('h_no'):''}</span><span>עמוד ${i+1} מתוך ${N}</span></div></div>`)}
 async function makePdf(){const m=document.getElementById('pdfmsg'),btns=[document.getElementById('pdfb'),document.getElementById('pdfb2')];
  if(!DL){m.textContent='הפקת PDF זמינה כשהדף פתוח בתוך Claude. בינתיים אפשר להשתמש ב"העתק דוח".';document.getElementById('rep').scrollIntoView();return}
  btns.forEach(b=>b.disabled=true);
