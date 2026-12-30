@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json
 D=json.load(open('work/out/order.json'))
 import hashlib,base64
@@ -11,6 +12,7 @@ CC=json.load(open('work/callouts.json'))
 D['CB']={c['id']:[c['x']-4980,c['y']-100,c['x1']-4980,c['y1']-100] for c in CC}
 data=json.dumps(D,ensure_ascii=False)
 html=r'''<!DOCTYPE html>
+<!-- Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. -->
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>הזמנת ברזל</title>
 <meta name="claude:search" content="Draft rebar order for beams read from a structural drawing, in the style of a supplier bar schedule, with plan markers, shape editor, checks and a PDF report.">
@@ -114,6 +116,12 @@ tfoot td{font-weight:700;font-size:17px;border-top:3px solid var(--ink)}
 @media(max-width:600px){td.sh img{width:150px;height:45px}svg.s{width:150px;height:52px}.bar{grid-template-columns:7em minmax(0,1fr) 4.6em}}
 
 /* ---- Apple-style layer ---- */
+.logo{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:44px;padding:0 10px;border-radius:10px;border:1px dashed var(--line);cursor:pointer;font-size:13px;color:var(--mute);background:var(--card)}
+.logo:has(img:not([hidden])){border:0;padding:0;background:none}.logo img{max-height:34px;max-width:120px;object-fit:contain;display:block}
+.lx{font:inherit;font-size:12px;border:0;background:none;color:var(--mute);cursor:pointer;min-width:28px;min-height:36px}
+body.rep .lx,body.rep .logo:not(:has(img:not([hidden]))){display:none}
+.pdfp .lg{position:absolute;top:30px;left:44px;max-height:44px;max-width:150px;object-fit:contain}
+
 tr.ok td{background:light-dark(#eef9f0,#14251a)!important}td.ck{text-align:center}
 .cb{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--line);border-radius:8px;cursor:pointer;display:inline-grid;place-items:center;background:var(--card);margin:0;vertical-align:middle}
 .cb:checked{background:var(--ok);border-color:var(--ok)}.cb:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
@@ -181,7 +189,7 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
 .pdfp .ft{position:absolute;bottom:18px;left:44px;right:44px;display:flex;justify-content:space-between;color:#86868b;font-size:11px}
 .pdfp .big{font-size:44px;font-weight:800;line-height:1}
 </style></head><body>
-<nav class="top"><div class="w"><b><a href="../home/index.html" style="font-size:19px;font-weight:800;padding:0">RebarOS</a></b><a href="#hdr">פרטי הזמנה</a><a href="#planS">תוכנית</a><a href="#ordS">הזמנה</a><a href="#rep">דוח</a><button type="button" class="b" id="pdfb2">הפק דוח</button></div></nav>
+<nav class="top"><div class="w"><b><a href="../home/index.html" style="font-size:19px;font-weight:800;padding:0">RebarOS</a></b><a href="#hdr">פרטי הזמנה</a><a href="#planS">תוכנית</a><a href="#ordS">הזמנה</a><a href="#rep">דוח</a><button type="button" class="b" id="pdfb2">הפק דוח</button><label class="logo" id="logoL" title="הוסף לוגו חברה"><input type="file" id="logoF" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden><img id="logoI" alt="לוגו החברה" hidden><span id="logoT">+ לוגו</span></label><button type="button" id="logoX" class="lx" hidden aria-label="הסר לוגו">✕</button></div></nav>
 <header class="w"><span class="tab">טיוטה לבדיקה</span>
 <h1 id="ttl">הזמנת ברזל</h1>
 <p class="sub">טיוטה שהופקה מתוכנית ברזל קורות. לא נשלח לספק.</p>
@@ -220,7 +228,7 @@ td.fig button{border:0;border-radius:999px;background:var(--panel);color:var(--b
 <li>מספר חישוקים בכל אזור = אורך האזור חלקי הפסיעה, מעוגל למעלה, ועוד 1.</li>
 <li>ברזלי אמצע (צד): הכמות מהחתך, באורך החלק הישר של המוט העליון או התחתון, בלי האוזניים. ב-@15 הכמות לכל פאה היא גובה הדופן חלקי 15.</li>
 <li>לא כולל ברזל רצפה וקירות (תוכניות נפרדות) ופרטים טיפוסיים בצד שמאל של הגיליון.</li>
-<li>אותה הזמנה כקובץ Excel שמורה בתיקיית RebarOS בפרויקט.</li></ul></div>
+<li>© 2026 צח אלדס. RebarOS, כל הזכויות שמורות.</li><li>אותה הזמנה כקובץ Excel שמורה בתיקיית RebarOS בפרויקט.</li></ul></div>
 <script>
 {
 const D=__DATA__;
@@ -389,6 +397,14 @@ document.getElementById('tb').addEventListener('change',ev=>{const t=ev.target.c
  if(t.checked)CK[f]=1;else delete CK[f];lss(SK+'-chk',CK);t.closest('tr').classList.toggle('ok',t.checked);top()});
 document.getElementById('tb').addEventListener('click',ev=>{const b=ev.target.closest('button.see');if(b)pick(+b.dataset.f,true)});
 
+// ---- company logo
+let LOGO=lsg(SK+'-logo');
+function showLogo(){const i=document.getElementById('logoI');i.hidden=!LOGO;if(LOGO)i.src=LOGO;document.getElementById('logoT').hidden=!!LOGO;document.getElementById('logoX').hidden=!LOGO}
+document.getElementById('logoF').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/im.width,120/im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);LOGO=c.toDataURL('image/png');lss(SK+'-logo',LOGO);showLogo()};im.src=rd.result};rd.readAsDataURL(f);ev.target.value=''});
+document.getElementById('logoX').onclick=()=>{LOGO=null;try{localStorage.removeItem(SK+'-logo')}catch(e){}showLogo()};
+showLogo();
+
 // ---- PDF report
 let DL=null;
 (window.claude?.use?window.claude.use('downloads'):Promise.resolve(null)).then(x=>{DL=x;if(!x){document.getElementById('pdfmsg').textContent='הפקת PDF זמינה כשהדף פתוח בתוך Claude. בינתיים אפשר להשתמש ב"העתק דוח".'}}).catch(()=>{});
@@ -413,7 +429,7 @@ function pdfPages(){const g=i=>esc(document.getElementById(i).value||''),dt=v=>v
  const rowH=it=>it.t==='g'?`<tr class="g"><td colspan="8">${esc(it.el)} · ${esc(EL[it.el].name)}</td></tr>`:it.t==='t'?`<tr class="t"><td colspan="7">סה"כ ${esc(it.el)}</td><td class="n">${f1(it.kg)}</td></tr>`:
   (r=>`<tr><td><b>${r.fig}</b></td><td>${(r.ed||ORIG[r.fig].added)?shape(r):`<img src="${D.SH[D.FS[r.fig]]}" alt="">`}</td><td>${esc(r.kind)} · ${esc(r.loc)}</td><td class="n">${r.d}</td><td class="n">${r.L}</td><td class="n">${r.n}</td><td class="n">${(r.L/100*kgm(r.d)).toFixed(2)}</td><td class="n"><b>${f1(r.kg)}</b></td></tr>`)(it.r);
  const all=[p1].concat(pages.map(p=>`<table>${head}<tbody>${p.map(rowH).join('')}</tbody></table>`));
- const N=all.length;return all.map((c,i)=>`<div class="pg">${c}<div class="ft"><span>${g('h_name')||'הזמנת ברזל'}${g('h_no')?' · הזמנה '+g('h_no'):''}</span><span>עמוד ${i+1} מתוך ${N}</span></div></div>`)}
+ const N=all.length;return all.map((c,i)=>`<div class="pg">${LOGO?`<img class="lg" src="${LOGO}" alt="">`:''}${c}<div class="ft"><span>${g('h_name')||'הזמנת ברזל'}${g('h_no')?' · הזמנה '+g('h_no'):''}</span><span>עמוד ${i+1} מתוך ${N}</span></div></div>`)}
 async function makePdf(){const m=document.getElementById('pdfmsg'),btns=[document.getElementById('pdfb'),document.getElementById('pdfb2')];
  if(!DL){m.textContent='הפקת PDF זמינה כשהדף פתוח בתוך Claude. בינתיים אפשר להשתמש ב"העתק דוח".';document.getElementById('rep').scrollIntoView();return}
  btns.forEach(b=>b.disabled=true);

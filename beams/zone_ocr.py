@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import pymupdf as fitz, json, numpy as np, re
 from rapidocr_onnxruntime import RapidOCR
 p=fitz.open('work/input.pdf')[0]; eng=RapidOCR()

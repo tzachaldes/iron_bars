@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json,re
 R=json.load(open('work/ocr_plan.json'))
 W=json.load(open('work/words.json'))

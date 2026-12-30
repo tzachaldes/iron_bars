@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json,collections,re
 W=json.load(open('work/words.json'))
 lines=collections.defaultdict(list)

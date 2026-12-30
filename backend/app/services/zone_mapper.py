@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 """
 zone_mapper.py  —  Panel detection, axis assignment, zone grouping, coverage reporting
 ======================================================================================

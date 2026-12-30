@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import pymupdf as fitz, json, sys
 from PIL import Image, ImageDraw, ImageFont
 p=fitz.open('work/input.pdf')[0]

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 """server.py — RebarOS UI v2 with quantity calc + interactive table"""
 from __future__ import annotations
 import io, json, math, os, sys, tempfile, threading, traceback

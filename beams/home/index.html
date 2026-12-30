@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. -->
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RebarOS</title>
 <meta name="claude:search" content="Home page of a rebar takeoff tool. The person picks the drawing type (slab bottom or top bars, beams, or columns and walls), fills order details such as floor height for vertical elements, uploads the PDF drawing and sends it to Claude to produce a rebar order. Clean light layout with large type selection cards and a list of past orders.">
@@ -47,11 +48,23 @@ textarea{min-height:80px}
 pre{background:var(--panel);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font:14px/1.5 Assistant,Arial,sans-serif;margin:10px 0 0}
 .orders a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:14px 18px;margin-bottom:10px}
 .orders a b{font-size:18px}.orders a span{color:var(--mute);font-size:14px}.orders a em{font-style:normal;color:var(--blue);font-weight:700}
+.tabs{display:inline-flex;background:var(--panel);border-radius:10px;padding:3px;gap:2px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink);min-height:38px;padding:0 16px;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.oh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.scroll{overflow-x:auto}
+.ot{width:100%;border-collapse:collapse;font-size:16px}.ot th{text-align:start;color:var(--mute);font-weight:600;font-size:14px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ot td{padding:14px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);vertical-align:middle}.ot td.n{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+.ot tr:hover td{background:color-mix(in srgb,var(--blue) 5%,transparent)}.ot .num{color:var(--mute);font-variant-numeric:tabular-nums}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,currentColor 12%,transparent)}.st.d{color:var(--blue)}.st.p{color:light-dark(#b25000,#ff9f0a)}.st.s{color:var(--ok)}
+.ot a.op{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:6px 16px;font-size:14px;white-space:nowrap}
+.ot .nl{color:var(--mute);font-size:13px}
+@media(max-width:700px){.ot thead{display:none}.ot tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}.ot td{border:0;padding:3px 0}.ot td:first-child{display:none}}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:10px 0 40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav><div class="w"><b>RebarOS</b><a href="#new">תוכנית חדשה</a><a href="#orders">הזמנות</a></div></nav>
-<header class="w"><h1>מה מזמינים היום?</h1><p>בוחרים את סוג התוכנית, ממלאים כמה פרטים ומעלים את ה-PDF. אני מוציא ממנה הזמנת ברזל לבדיקה שלך.</p></header>
+<nav><div class="w"><b>RebarOS</b><div class="tabs" role="tablist"><button type="button" role="tab" id="tabN" aria-selected="true" aria-controls="vN">תוכנית חדשה</button><button type="button" role="tab" id="tabO" aria-selected="false" aria-controls="vO">ההזמנות שלי</button></div></div></nav>
+<div id="vN" role="tabpanel"><header class="w"><h1>מה מזמינים היום?</h1><p>בוחרים את סוג התוכנית, ממלאים כמה פרטים ומעלים את ה-PDF. אני מוציא ממנה הזמנת ברזל לבדיקה שלך.</p></header>
 <main class="w">
 <section class="card" id="new">
  <div class="step"><i>1</i><div><h2>סוג התוכנית</h2><p class="hint">כל סוג נקרא אחרת, ולכן חשוב לבחור לפני ההעלאה.</p></div></div>
@@ -87,11 +100,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px 0 40px}
  <div class="send" style="margin-top:18px"><button type="button" class="btn" id="go" hidden disabled>שלח ל-Claude</button><span class="msg" id="msg">בחר סוג תוכנית וקובץ.</span></div>
  <p class="hint" id="cph" style="margin:14px 0 0" hidden>אפשר גם להעתיק את הטקסט הזה ולשלוח לי אותו עם הקובץ בצ'אט:</p><pre id="copytxt" hidden></pre>
 </section>
-<section class="card" id="orders"><h2>הזמנות</h2><p class="hint">הזמנות שכבר הוצאו מתוכניות.</p>
- <div class="orders"><div id="sent"></div></div>
-</section>
-</main>
-<footer>כל הזמנה כאן היא טיוטה לבדיקה. רק אתה שולח אותה לספק.</footer>
+</main></div>
+<div id="vO" role="tabpanel" hidden><header class="w"><h1>ההזמנות שלי</h1><p>כל ההזמנות שהוצאתי מתוכניות, במקום אחד.</p></header><main class="w"><section class="card"><div class="oh"><h2>הזמנות</h2><button type="button" class="btn s" id="newO">+ יצירת הזמנה חדשה</button></div>
+<div class="scroll"><table class="ot"><thead><tr><th>#</th><th>תאריך יצירה</th><th>מספר הזמנה</th><th>שם ההזמנה</th><th>אתר</th><th>סה"כ (טון)</th><th>תאריך משלוח</th><th>סטטוס</th><th></th></tr></thead><tbody id="otb"></tbody></table></div><p class="hint" style="margin:12px 0 0" id="osum"></p></section></main></div>
+
+<footer>© 2026 צח אלדס. כל הזכויות שמורות. כל הזמנה כאן היא טיוטה לבדיקה. רק אתה שולח אותה לספק.</footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -122,8 +135,19 @@ window.claude?.use?.('room').then(async r=>{const can=await r?.canSendToClaudeSe
 const deliver='userActivation' in MessageEvent.prototype?'send':'stage';
 $('go').onclick=()=>{const m=$('msg');m.className='msg';m.textContent='';
  room.sendToClaudeSession({kind:'rebaros-new-plan',type,layer:type==='slab'?layer:null,details:Object.fromEntries(F.map(i=>[i,$(i).value])),mamad:$('mamad').checked,file:file.name,asset_id:asset?asset.id:null,text:brief()},{deliver}).then(()=>{m.className='msg ok';m.textContent='בדוק בערוץ.';
-  const L=lsg('rebaros-sent')||[];L.unshift({t:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16).replace('T',' '),type,dwg:$('dwg').value,file:file.name});lss('rebaros-sent',L.slice(0,10));sent()}).catch(()=>{m.className='msg err';m.textContent='ייתכן שזה לא הגיע ל-Claude.'})};
-function sent(){const L=lsg('rebaros-sent')||[];$('sent').innerHTML=L.map(s=>`<a role="presentation"><b>${esc(s.dwg||s.file)}</b><span>${esc(TN[s.type]||'')}</span><span>נשלח ${esc(s.t)}</span></a>`).join('')}
+  const L=lsg('rebaros-sent')||[];L.unshift({t:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16).replace('T',' '),type,dwg:$('dwg').value,file:file.name});lss('rebaros-sent',L.slice(0,10));sent();orders()}).catch(()=>{m.className='msg err';m.textContent='ייתכן שזה לא הגיע ל-Claude.'})};
+function sent(){const L=lsg('rebaros-sent')||[];if(!$('sent'))return;$('sent').innerHTML=L.map(s=>`<a role="presentation"><b>${esc(s.dwg||s.file)}</b><span>${esc(TN[s.type]||'')}</span><span>נשלח ${esc(s.t)}</span></a>`).join('')}
+// ---- my orders (Claude updates this list with each order it makes)
+const ORDERS=[];
+const SN={d:'טיוטה',p:'בעבודה',s:'נשלח לספק'},fd=v=>v?v.split('-').reverse().join('.'):'—';
+function orders(){const P=(lsg('rebaros-sent')||[]).map(x=>({created:(x.t||'').slice(0,10),no:'',name:(x.dwg||x.file)+' · '+(TN[x.type]||''),site:'',tons:null,ship:'',status:'p',url:''}));
+ const L=P.concat(ORDERS);
+ $('otb').innerHTML=L.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${fd(o.created)}</td><td class="num">${esc(o.no||'—')}</td><td><b>${esc(o.name)}</b></td><td>${esc(o.site||'—')}</td><td class="n">${o.tons==null?'—':o.tons.toFixed(2)}</td><td>${fd(o.ship)}</td><td><span class="st ${o.status}">${SN[o.status]}</span></td><td>${o.url?`<a class="op" href="${o.url}">פתח</a>`:`<span class="nl">${esc(o.note||'מחכה לי')}</span>`}</td></tr>`).join('');
+ const T=L.reduce((a,o)=>a+(o.tons||0),0);$('osum').textContent=`${L.length} הזמנות, ${T.toFixed(2)} טון בסך הכל.`}
+function tab(o){$('tabN').setAttribute('aria-selected',!o);$('tabO').setAttribute('aria-selected',o);$('vN').hidden=o;$('vO').hidden=!o;if(o)orders();try{history.replaceState(null,'',o?'#orders':'#new')}catch(e){}}
+$('tabN').onclick=()=>tab(false);$('tabO').onclick=()=>tab(true);$('newO').onclick=()=>tab(false);
+addEventListener('hashchange',()=>tab(location.hash==='#orders'));if(location.hash==='#orders')tab(true);
+
 sent();state();
 }
 </script></body></html>

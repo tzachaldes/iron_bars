@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 """
 extraction.py  —  Full rebar extraction pipeline with coverage enforcement
 ==========================================================================

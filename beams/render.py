@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json,sys
 sys.path.insert(0,'beams')
 from shapes import bar, stirrup, _canvas, _txt

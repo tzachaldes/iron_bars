@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tzach Aldes (צח אלדס). All rights reserved. See LICENSE.
 import json, openpyxl
 from openpyxl.drawing.image import Image as XImg
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
